@@ -66,35 +66,35 @@ export default function ContactTurtlesCanvas() {
       return a;
     };
 
-    // 2 calm realistic sea turtles cruising peacefully in the deep ocean backdrop
+    // 2 large calm realistic sea turtles cruising peacefully in the deep ocean backdrop
     const turtles: SeaTurtle[] = [
       {
-        x: width * 0.44,
-        y: height * 0.24,
-        angle: 0.2,
-        targetX: width * 0.72,
-        targetY: height * 0.28,
-        scale: 1.32,
+        x: width * 0.45,
+        y: height * 0.22,
+        angle: 0.18,
+        targetX: width * 0.74,
+        targetY: height * 0.26,
+        scale: 1.78,
         phase: 0.4,
-        strokeRate: 1.3,
-        baseSpeed: 16,
-        alpha: 0.54,
-        retargetTimer: 4.5,
-        bubbleCooldown: 0.4,
+        strokeRate: 1.25,
+        baseSpeed: 15,
+        alpha: 0.68,
+        retargetTimer: 4.8,
+        bubbleCooldown: 0.35,
       },
       {
-        x: width * 0.36,
+        x: width * 0.34,
         y: height * 0.78,
-        angle: -0.3,
-        targetX: width * 0.62,
+        angle: -0.28,
+        targetX: width * 0.64,
         targetY: height * 0.72,
-        scale: 1.05,
+        scale: 1.46,
         phase: 2.3,
-        strokeRate: 1.48,
-        baseSpeed: 18,
-        alpha: 0.44,
-        retargetTimer: 3.8,
-        bubbleCooldown: 0.7,
+        strokeRate: 1.4,
+        baseSpeed: 17,
+        alpha: 0.56,
+        retargetTimer: 4.0,
+        bubbleCooldown: 0.6,
       },
     ];
 
@@ -310,16 +310,16 @@ export default function ContactTurtlesCanvas() {
 
       // Gentle ambient rising ocean bubbles
       ambientBubbleTimer -= dt;
-      if (ambientBubbleTimer <= 0 && bubbles.length < 18) {
-        ambientBubbleTimer = 0.55 + Math.random() * 0.65;
+      if (ambientBubbleTimer <= 0 && bubbles.length < 24) {
+        ambientBubbleTimer = 0.38 + Math.random() * 0.48;
         bubbles.push({
           x: Math.random() * width,
           y: height - 10,
-          r: 2 + Math.random() * 3.8,
-          vy: -(16 + Math.random() * 18),
+          r: 2.4 + Math.random() * 4.6,
+          vy: -(18 + Math.random() * 18),
           vx: (Math.random() - 0.5) * 6,
           life: 0,
-          maxLife: 4.5 + Math.random() * 2.5,
+          maxLife: 4.8 + Math.random() * 2.5,
         });
       }
 
