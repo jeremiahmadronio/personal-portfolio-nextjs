@@ -54,16 +54,16 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-4 sm:top-6 inset-x-0 z-50 flex flex-col items-center px-4 pointer-events-none">
+    <header className="fixed top-4 sm:top-6 inset-x-0 z-[100] flex flex-col items-center px-4 pointer-events-none">
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Primary navigation"
-        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full px-4 sm:px-5 pt-2 pb-3 sm:pt-2.5 sm:pb-3.5 transition-all duration-300 ${
+        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full bg-white px-4 sm:px-5 pt-2 pb-3 sm:pt-2.5 sm:pb-3.5 transition-shadow duration-300 ${
           scrolled
-            ? "bg-white/[0.98] shadow-[0_12px_36px_rgba(6,32,53,0.12)] border border-[#e5ebf1]/90"
-            : "bg-white/[0.96] shadow-[0_10px_32px_rgba(0,0,0,0.18)] border border-white/80"
+            ? "shadow-[0_12px_36px_rgba(6,32,53,0.14)] border border-[#e5ebf1]"
+            : "shadow-[0_10px_32px_rgba(0,0,0,0.22)] border border-white"
         }`}
       >
         <Link

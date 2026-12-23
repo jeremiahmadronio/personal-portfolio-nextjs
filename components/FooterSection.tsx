@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import FooterSharkCanvas from "@/components/FooterSharkCanvas";
 
 const ARCHITECTURE_LINKS = [
@@ -22,7 +22,7 @@ const PAGE_LINKS = [
 ];
 
 const CONNECT_LINKS = [
-  { label: "hello@jeremiah.dev", href: "mailto:hello@jeremiah.dev", external: false },
+  { label: "jeremiahmadronio2003@gmail.com", href: "mailto:jeremiahmadronio2003@gmail.com", external: false },
   { label: "GitHub", href: "https://github.com", external: true },
   { label: "LinkedIn", href: "https://linkedin.com", external: true },
   { label: "Free consultation", href: "/contact", external: false },
@@ -112,12 +112,12 @@ export default function FooterSection() {
         </svg>
       </div>
 
-      {/* Top Footer Info Row — Balanced 12-Column Grid */}
-      <div className="relative z-20 mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-12 pt-14 sm:pt-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+      {/* Top Footer Info Row — Balanced 12-Column Grid with Seahorse on the far right */}
+      <div className="relative z-20 mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-12 pt-24 sm:pt-28 pb-6 sm:pb-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6 items-start">
           {/* Left Tagline + Circular Social Icons */}
-          <div className="md:col-span-5 max-w-sm">
-            <h3 className="text-[22px] sm:text-[26px] font-extrabold leading-[1.22] tracking-[-0.025em] text-white">
+          <div className="lg:col-span-4 max-w-sm">
+            <h3 className="text-[22px] sm:text-[25px] font-extrabold leading-[1.22] tracking-[-0.025em] text-white">
               Systems and web apps,
               <br />
               engineered and built by one
@@ -127,7 +127,7 @@ export default function FooterSection() {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="mailto:hello@jeremiah.dev"
+                href="mailto:jeremiahmadronio2003@gmail.com"
                 aria-label="Email Jeremiah"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10456c] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#196399] hover:text-white"
               >
@@ -154,200 +154,82 @@ export default function FooterSection() {
             </div>
           </div>
 
-          {/* Evenly distributed link columns across the remaining width */}
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10">
-            <div>
-              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                Architecture
-              </p>
-              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                {ARCHITECTURE_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* Evenly distributed link columns + large ArrowUp button flush on the far right */}
+          <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-start justify-between gap-10 lg:gap-14">
+            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-10 lg:gap-12">
+              <div>
+                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                  Architecture
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
+                  {ARCHITECTURE_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="transition-colors hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                  Pages
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
+                  {PAGE_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="transition-colors hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                  Connect
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
+                  {CONNECT_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noreferrer" : undefined}
+                        className="transition-colors hover:text-white"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div>
-              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                Pages
-              </p>
-              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                {PAGE_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                Connect
-              </p>
-              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                {CONNECT_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noreferrer" : undefined}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Large circular ArrowUp button flush on the right edge */}
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              title="Back to top"
+              className="group shrink-0 self-start sm:ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/[0.07] text-white transition-all duration-200 hover:-translate-y-1 hover:border-[#89c2e6]/70 hover:bg-white/[0.14] hover:text-[#89c2e6] active:scale-95 cursor-pointer"
+            >
+              <ArrowUp className="h-6 w-6 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Borderless Seahorse "Back to the surface" button floating above the wordmark */}
-      <div className="relative z-30 mt-5 sm:mt-7 flex justify-center px-4">
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to the surface"
-          className="group inline-flex flex-col items-center gap-2 text-white/80 transition-colors duration-200 hover:text-[#89c2e6] cursor-pointer"
-        >
-          <motion.div
-            animate={isInView ? { y: [0, -5, 0] } : { y: 0 }}
-            transition={
-              isInView
-                ? { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-            className="transition-transform duration-300 ease-out group-hover:-translate-y-2"
-          >
-            <svg
-              viewBox="0 0 64 96"
-              fill="none"
-              aria-hidden="true"
-              className="h-16 w-12 sm:h-[72px] sm:w-[52px]"
-            >
-              <defs>
-                <linearGradient id="seahorseBody" x1="22" y1="8" x2="36" y2="88" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#9fd4f4" />
-                  <stop offset="48%" stopColor="#38bdf8" />
-                  <stop offset="100%" stopColor="#0e476e" />
-                </linearGradient>
-                <linearGradient id="seahorseBelly" x1="36" y1="26" x2="28" y2="66" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#e0f2fe" />
-                  <stop offset="100%" stopColor="#7dd3fc" />
-                </linearGradient>
-              </defs>
-
-              {/* Delicate fluttering dorsal fin on back */}
-              <motion.path
-                animate={isInView ? { scaleX: [1, 0.72, 1] } : { scaleX: 1 }}
-                transition={
-                  isInView
-                    ? { duration: 0.9, repeat: Infinity, ease: "easeInOut" }
-                    : { duration: 0.2 }
-                }
-                style={{ transformOrigin: "20px 44px" }}
-                d="M21 37 C12 35, 9 41, 10 47 C11 52, 16 54, 21 51 Z"
-                fill="#7dd3fc"
-                fillOpacity="0.65"
-                stroke="#bae6fd"
-                strokeWidth="0.9"
-              />
-
-              {/* Coronet crown spikes on head */}
-              <path
-                d="M28 11 L26 6 L31 9 L34 5 L36 10 L40 8 L38 13"
-                fill="#7dd3fc"
-                stroke="#bae6fd"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              {/* Main Seahorse Silhouette: head, snout, arched neck, belly, coiled prehensile tail */}
-              <path
-                d="M37 12
-                   C42 13, 44 17, 45 20
-                   L54 21.5
-                   C56 22, 56 24.5, 54 25
-                   L44 26
-                   C42 29, 39 30, 38 33
-                   C45 38, 46 49, 40 57
-                   C36 62, 30 66, 29 73
-                   C28 79, 32 85, 38 84
-                   C43 83, 45 78, 42 74
-                   C40 71, 36 72, 36 75
-                   C36 77, 38 78, 39 77
-                   C38 79, 35 79, 34 76
-                   C32 72, 35 67, 40 69
-                   C47 71, 49 81, 43 87
-                   C36 93, 24 89, 22 79
-                   C20 71, 24 63, 22 55
-                   C19 47, 19 38, 25 32
-                   C28 29, 26 25, 25 22
-                   C24 16, 29 10, 37 12 Z"
-                fill="url(#seahorseBody)"
-                stroke="#bae6fd"
-                strokeOpacity="0.55"
-                strokeWidth="1"
-                strokeLinejoin="round"
-              />
-
-              {/* Luminous belly highlight */}
-              <path
-                d="M36 34 C42 39, 43 48, 38 55 C35 59, 31 61, 30 64 C33 56, 36 47, 33 37 Z"
-                fill="url(#seahorseBelly)"
-                fillOpacity="0.55"
-              />
-
-              {/* Segmented bony armor rings along torso & tail */}
-              <g stroke="#e0f2fe" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round">
-                <path d="M25 36 Q32 37 39 36" />
-                <path d="M22 42 Q32 43 42 42" />
-                <path d="M22 48 Q31 49 41 48" />
-                <path d="M23 54 Q30 55 38 54" />
-                <path d="M24 60 Q29 61 34 60" />
-                <path d="M24 66 Q28 67 31 66" />
-              </g>
-
-              {/* Small pectoral fin behind cheek */}
-              <path
-                d="M31 24 C27 23, 26 26, 28 28 C30 29, 32 27, 31 24 Z"
-                fill="#bae6fd"
-                fillOpacity="0.7"
-              />
-
-              {/* Expressive Eye with white glint */}
-              <circle cx="38.5" cy="18.5" r="2.6" fill="#041524" />
-              <circle cx="38.5" cy="18.5" r="2.6" stroke="#bae6fd" strokeWidth="0.7" />
-              <circle cx="39.3" cy="17.7" r="0.85" fill="#ffffff" />
-
-              {/* Tiny rising bubbles near snout */}
-              <circle cx="55" cy="14" r="1.6" stroke="#bae6fd" strokeOpacity="0.65" strokeWidth="0.9" />
-              <circle cx="52" cy="8" r="1.1" stroke="#bae6fd" strokeOpacity="0.45" strokeWidth="0.8" />
-            </svg>
-          </motion.div>
-
-          <span className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.16em] uppercase">
-            Back to the surface
-          </span>
-        </button>
-      </div>
-
-      {/* Giant Underwater "Jeremiah" Wordmark + Swaying Kelp + Swimming Fish */}
-      <div className="relative mt-4 sm:mt-5 w-full select-none overflow-hidden pt-4">
+      {/* Giant Underwater "Jeremiah" Wordmark + Swaying Kelp + Swimming Shark */}
+      <div className="relative mt-2 sm:mt-4 w-full select-none overflow-hidden pt-2">
         {/* Subtle floating hollow bubbles (only animated while footer is in view) */}
         {isInView &&
           FOOTER_BUBBLES.map((b, i) => (
@@ -375,8 +257,8 @@ export default function FooterSection() {
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-2 text-center">
           <span
             aria-hidden="true"
-            className="block font-extrabold leading-[0.84] tracking-[-0.045em] text-[#0b3e64]"
-            style={{ fontSize: "clamp(5.2rem, 19.2vw, 17.5rem)" }}
+            className="block font-extrabold leading-[0.86] tracking-[-0.045em] text-[#0b3e64]"
+            style={{ fontSize: "clamp(4.4rem, 15.5vw, 13.5rem)" }}
           >
             Jeremiah
           </span>
@@ -393,7 +275,7 @@ export default function FooterSection() {
               ? { duration: 6.5, repeat: Infinity, ease: "easeInOut" }
               : { duration: 0.2 }
           }
-          className="pointer-events-none absolute bottom-0 left-[2%] sm:left-[3%] z-20 h-[120px] sm:h-[175px] md:h-[215px] w-auto origin-bottom"
+          className="pointer-events-none absolute bottom-0 left-[2%] sm:left-[3%] z-20 h-[100px] sm:h-[145px] md:h-[175px] w-auto origin-bottom"
         >
           <path
             d="M28 190 C18 145, 34 115, 22 68 C16 44, 24 22, 32 10 C38 30, 32 54, 42 82 C52 112, 38 148, 48 190 Z"
@@ -453,7 +335,7 @@ export default function FooterSection() {
               ? { duration: 7.0, repeat: Infinity, ease: "easeInOut" }
               : { duration: 0.2 }
           }
-          className="pointer-events-none absolute bottom-0 right-[2%] sm:right-[3%] z-20 h-[120px] sm:h-[180px] md:h-[220px] w-auto origin-bottom"
+          className="pointer-events-none absolute bottom-0 right-[2%] sm:right-[3%] z-20 h-[100px] sm:h-[150px] md:h-[180px] w-auto origin-bottom"
         >
           <path
             d="M30 200 C24 170, 36 146, 26 116 C22 102, 28 90, 34 84 C38 102, 34 122, 42 146 C48 168, 40 184, 44 200 Z"

@@ -16,44 +16,46 @@ interface ProjectItem {
 
 const PROJECTS: ProjectItem[] = [
   {
-    id: "authgate",
-    tab: "AuthGate",
-    title: "Zero-Trust Auth Service",
+    id: "jonbrix",
+    tab: "Jonbrix",
+    title: "Jonbrix — Inventory & POS System",
     description:
-      "Centralized authentication and RBAC microservice with JWT rotation, refresh-token revocation, and full security audit trails.",
-    tags: ["Java", "Spring Security", "JWT", "PostgreSQL"],
+      "Inventory management and POS system with demand forecasting, real-time stock tracking, and role-based access control.",
+    tags: [
+      "Java · Spring Boot",
+      "Spring Security",
+      "JWT · RBAC",
+      "PostgreSQL",
+      "React · TS",
+    ],
   },
   {
-    id: "payflow",
-    tab: "PayFlow",
-    title: "Idempotent Ledger API",
+    id: "escholar",
+    tab: "eScholar",
+    title: "eScholar — Scholarship Platform",
     description:
-      "Fault-tolerant transaction backend engineered to prevent double-charges with transactional locks and reliable webhook delivery.",
-    tags: ["Spring Boot", "REST API", "PostgreSQL", "Docker"],
+      "Multi-role scholarship portal for admins, providers, and applicants — proposed MVP for the eGov Hackathon 2026.",
+    tags: [
+      "eGov Hackathon 2026",
+      "Spring Boot",
+      "Spring Security",
+      "PostgreSQL",
+      "React · TS",
+    ],
   },
   {
-    id: "clinicops",
-    tab: "ClinicOps",
-    title: "Clinic Booking Platform",
+    id: "barangay",
+    tab: "SerbisyoKo",
+    title: "SerbisyoKo — Barangay Ugong System",
     description:
-      "End-to-end scheduling system pairing role-based doctor and patient portals with a clean, validated Spring Boot API.",
-    tags: ["Next.js", "Spring Boot", "RBAC", "MySQL"],
-  },
-  {
-    id: "pulseapi",
-    tab: "PulseAPI",
-    title: "API Threat & Rate Guard",
-    description:
-      "Application-layer defense gateway enforcing token-bucket rate limits, payload sanitization, and real-time OWASP anomaly alerts.",
-    tags: ["AppSec", "OWASP", "Spring Filter", "Redis"],
-  },
-  {
-    id: "orderhub",
-    tab: "OrderHub",
-    title: "Order & Inventory Engine",
-    description:
-      "Real-time inventory and POS platform featuring live stock KPIs, low-stock alerts, and high-concurrency order pipelines.",
-    tags: ["Java", "Spring Boot", "TypeScript", "Docker"],
+      "Full-operation barangay system across 6 departments with multi-tier RBAC aligned with ISO/IEC 27001.",
+    tags: [
+      "ISO/IEC 27001",
+      "Spring Boot",
+      "Spring Security",
+      "PostgreSQL",
+      "React · TS",
+    ],
   },
 ];
 
