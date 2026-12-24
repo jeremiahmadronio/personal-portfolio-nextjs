@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,6 +17,7 @@ const CERT_NOTES: Record<string, string> = {
   "eGovPH Hackathon 2026": "Team Fakebitz — Top 30!",
   "AWS Academy Cloud Foundations": "20 hrs of Cloud foundations!",
   "Java Fundamentals": "Where the Java journey started!",
+  "SAP S/4HANA (Global Bike)": "5 ERP modules: SD, MM, PP, FI, CO!",
 };
 
 const STEP_NOTES: Record<string, string> = {
@@ -87,7 +88,7 @@ export default function AboutClient() {
   const [zoomedCert, setZoomedCert] = useState<CertificationRecord | null>(
     null,
   );
-  const [certIndex, setCertIndex] = useState(0);
+  const certTrackRef = useRef<HTMLDivElement | null>(null);
   const [jellyMsg, setJellyMsg] = useState<string | null>(null);
   const [jellyReactionKey, setJellyReactionKey] = useState(0);
 
@@ -96,18 +97,31 @@ export default function AboutClient() {
     setJellyReactionKey((k) => k + 1);
   };
   const CERTS_PER_VIEW = 4;
-  const maxCertIndex = Math.max(0, CERTIFICATIONS.length - CERTS_PER_VIEW);
-  const visibleCerts = CERTIFICATIONS.slice(
-    certIndex,
-    certIndex + CERTS_PER_VIEW,
-  );
 
   const handlePrevCert = () => {
-    setCertIndex((prev) => (prev <= 0 ? maxCertIndex : prev - 1));
+    const el = certTrackRef.current;
+    if (!el) return;
+    const step = el.firstElementChild
+      ? (el.firstElementChild as HTMLElement).offsetWidth + 20
+      : 300;
+    if (el.scrollLeft <= 10) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    } else {
+      el.scrollBy({ left: -step, behavior: "smooth" });
+    }
   };
 
   const handleNextCert = () => {
-    setCertIndex((prev) => (prev >= maxCertIndex ? 0 : prev + 1));
+    const el = certTrackRef.current;
+    if (!el) return;
+    const step = el.firstElementChild
+      ? (el.firstElementChild as HTMLElement).offsetWidth + 20
+      : 300;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      el.scrollBy({ left: step, behavior: "smooth" });
+    }
   };
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [selectedStack, setSelectedStack] = useState<string | null>(null);
@@ -332,11 +346,10 @@ export default function AboutClient() {
                       onClick={() => handleStackClick(tech)}
                       whileHover={{ y: -2, scale: 1.04 }}
                       whileTap={{ scale: 0.94 }}
-                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#062035] ${
-                        isActive
+                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#062035] ${isActive
                           ? "border-[#062035] bg-[#062035] text-white"
                           : "border-[#062035]/15 bg-white/55 text-[#062035] hover:bg-white/85"
-                      }`}
+                        }`}
                     >
                       {tech}
                     </motion.button>
@@ -467,19 +480,17 @@ export default function AboutClient() {
                         STEP_NOTES[step.number] ?? `${step.title}!`,
                       )
                     }
-                    className={`flex h-full cursor-pointer flex-col justify-between rounded-[1.75rem] p-7 transition-all duration-200 hover:-translate-y-1 ${
-                      isSky
+                    className={`flex h-full cursor-pointer flex-col justify-between rounded-[1.75rem] p-7 transition-all duration-200 hover:-translate-y-1 ${isSky
                         ? "bg-[#89c2e6] text-[#062035] shadow-[0_12px_28px_rgba(14,71,110,0.12)]"
                         : "bg-white text-[#062035] shadow-[0_8px_24px_rgba(6,32,53,0.04)] hover:shadow-[0_14px_30px_rgba(6,32,53,0.08)]"
-                    }`}
+                      }`}
                   >
                     <div>
                       <span
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-[11.5px] font-extrabold tracking-[0.04em] ${
-                          isSky
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-[11.5px] font-extrabold tracking-[0.04em] ${isSky
                             ? "bg-[#062035] text-white"
                             : "bg-[#e5ebf1] text-[#062035]"
-                        }`}
+                          }`}
                       >
                         {step.number}
                       </span>
@@ -488,9 +499,8 @@ export default function AboutClient() {
                         {step.title}
                       </h3>
                       <p
-                        className={`mt-2.5 text-[14px] leading-[1.62] ${
-                          isSky ? "text-[#062035]/80" : "text-[#062035]/68"
-                        }`}
+                        className={`mt-2.5 text-[14px] leading-[1.62] ${isSky ? "text-[#062035]/80" : "text-[#062035]/68"
+                          }`}
                       >
                         {step.description}
                       </p>
@@ -526,7 +536,7 @@ export default function AboutClient() {
               "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-8">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-6 sm:px-10">
           <div className="mx-auto flex max-w-[1220px] items-end justify-between gap-4">
             <h2 className="text-[2rem] sm:text-[2.45rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
               Certifications.
@@ -550,70 +560,66 @@ export default function AboutClient() {
               <ArrowLeft className="h-4.5 w-4.5" />
             </button>
 
-            {/* 4-card single row */}
-            <div className="min-w-0 flex-1">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={certIndex}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -16 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-                >
-                  {visibleCerts.map((cert) => (
-                    <motion.article
-                      key={cert.slug}
-                      whileHover={{ y: -3 }}
-                      whileTap={{ scale: 0.99 }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                      onMouseEnter={() =>
-                        triggerJellyMascot(
-                          CERT_NOTES[cert.title] ?? cert.issuer,
-                        )
-                      }
-                      className="flex flex-col rounded-2xl"
+            {/* Horizontal peeking track — shows 4 cards + peek of the 5th (AWS) */}
+            <div className="relative min-w-0 flex-1">
+              <div
+                ref={certTrackRef}
+                className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {CERTIFICATIONS.map((cert) => (
+                  <motion.article
+                    key={cert.slug}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    onMouseEnter={() =>
+                      triggerJellyMascot(CERT_NOTES[cert.title] ?? cert.issuer)
+                    }
+                    className="flex w-[80%] shrink-0 snap-start flex-col rounded-2xl sm:w-[46%] lg:w-[22.8%]"
+                  >
+                    {/* Clicking the certificate image opens full zoom lightbox */}
+                    <button
+                      type="button"
+                      onClick={() => setZoomedCert(cert)}
+                      aria-label={`Zoom in ${cert.title} certificate`}
+                      className="group/img relative aspect-[1.32/1] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white shadow-[0_14px_34px_rgba(6,32,53,0.28)] transition-shadow duration-300 hover:shadow-[0_18px_38px_rgba(6,32,53,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89c2e6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0e476e]"
                     >
-                      {/* Clicking the certificate image opens full zoom lightbox */}
-                      <button
-                        type="button"
-                        onClick={() => setZoomedCert(cert)}
-                        aria-label={`Zoom in ${cert.title} certificate`}
-                        className="group/img relative aspect-[1.32/1] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white shadow-[0_14px_34px_rgba(6,32,53,0.28)] transition-shadow duration-300 hover:shadow-[0_18px_38px_rgba(6,32,53,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89c2e6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0e476e]"
-                      >
-                        <Image
-                          src={cert.image}
-                          alt={`${cert.title} certificate`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 310px"
-                          className="scale-[1.06] object-cover object-center transition-transform duration-300 group-hover/img:scale-[1.08]"
-                        />
-                      </button>
+                      <Image
+                        src={cert.image}
+                        alt={`${cert.title} certificate`}
+                        fill
+                        sizes="(max-width: 768px) 80vw, 290px"
+                        className={
+                          cert.imageFit === "contain"
+                            ? "object-contain object-center p-1.5 transition-transform duration-300 group-hover/img:scale-[1.03]"
+                            : "scale-[1.06] object-cover object-center transition-transform duration-300 group-hover/img:scale-[1.08]"
+                        }
+                      />
+                    </button>
 
-                      {/* Minimal caption + crisp View details link with clear hover */}
-                      <div className="mt-4 flex flex-1 flex-col">
-                        <h3 className="text-[1.05rem] font-extrabold leading-[1.25] tracking-[-0.015em] text-white">
-                          {cert.title}
-                        </h3>
-                        <p className="mt-1 text-[13px] font-medium text-white/68">
-                          {cert.issuer} · {cert.year}
-                        </p>
-                        <div className="mt-2.5">
-                          <Link
-                            href={`/about/certifications/${cert.slug}`}
-                            className="group/link inline-flex items-center gap-1.5 rounded-md px-1 -ml-1 py-0.5 text-[12.5px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-[#b7dff7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89c2e6]"
-                          >
-                            <span className="border-b border-white/35 pb-0.5 transition-colors group-hover/link:border-[#89c2e6]">
-                              View details
-                            </span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
-                          </Link>
-                        </div>
+                    {/* Minimal caption + crisp View details link with clear hover */}
+                    <div className="mt-4 flex flex-1 flex-col">
+                      <h3 className="text-[1.05rem] font-extrabold leading-[1.25] tracking-[-0.015em] text-white">
+                        {cert.title}
+                      </h3>
+                      <p className="mt-1 text-[13px] font-medium text-white/68">
+                        {cert.issuer} · {cert.year}
+                      </p>
+                      <div className="mt-2.5">
+                        <Link
+                          href={`/about/certifications/${cert.slug}`}
+                          className="group/link inline-flex items-center gap-1.5 rounded-md px-1 -ml-1 py-0.5 text-[12.5px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-[#b7dff7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89c2e6]"
+                        >
+                          <span className="border-b border-white/35 pb-0.5 transition-colors group-hover/link:border-[#89c2e6]">
+                            View details
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
+                        </Link>
                       </div>
-                    </motion.article>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
             </div>
 
             {/* Right Next button */}
@@ -818,9 +824,8 @@ export default function AboutClient() {
                     type="button"
                     onClick={() => setSelectedPhoto(item)}
                     aria-label={`View ${item.title}`}
-                    className={`cursor-zoom-in rounded-md border border-slate-200/80 bg-white p-2 pb-6 shadow-[0_10px_24px_rgba(6,32,53,0.14)] ${
-                      idx % 2 === 0 ? "-rotate-2" : "rotate-2"
-                    }`}
+                    className={`cursor-zoom-in rounded-md border border-slate-200/80 bg-white p-2 pb-6 shadow-[0_10px_24px_rgba(6,32,53,0.14)] ${idx % 2 === 0 ? "-rotate-2" : "rotate-2"
+                      }`}
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e5ebf1]">
                       <Image
@@ -914,18 +919,6 @@ export default function AboutClient() {
                     </span>
                   </div>
                 )}
-              </div>
-
-              <div className="p-6 sm:p-7">
-                <span className="rounded-full bg-[#e8f2fa] px-3 py-1 text-[11px] font-bold text-[#0e476e]">
-                  {selectedPhoto.category}
-                </span>
-                <h3 className="mt-3 text-[1.4rem] font-extrabold tracking-[-0.025em] text-[#062035]">
-                  {selectedPhoto.title}
-                </h3>
-                <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#062035]/72">
-                  {selectedPhoto.caption}
-                </p>
               </div>
             </motion.div>
           </motion.div>

@@ -17,7 +17,10 @@ interface DetailHeroLayoutProps {
   glanceTitle?: string;
   glanceRows: DetailGlanceRow[];
   glanceFooter?: React.ReactNode;
+  glanceBadge?: React.ReactNode;
+  leftFooter?: React.ReactNode;
   tabsSlot?: React.ReactNode;
+  glanceVariant?: "light" | "ocean";
 }
 
 export default function DetailHeroLayout({
@@ -31,8 +34,12 @@ export default function DetailHeroLayout({
   glanceTitle = "At a glance",
   glanceRows,
   glanceFooter,
+  glanceBadge,
+  leftFooter,
   tabsSlot,
+  glanceVariant = "light",
 }: DetailHeroLayoutProps) {
+  const isOcean = glanceVariant === "ocean";
   return (
     <section className="relative isolate w-full pt-28 pb-10 sm:pt-36 sm:pb-14">
       <div
@@ -78,32 +85,61 @@ export default function DetailHeroLayout({
                 )}
               </div>
             )}
+
+            {leftFooter && <div className="mt-7">{leftFooter}</div>}
           </div>
 
-          {/* Right: Reusable AT A GLANCE Summary Card */}
+          {/* Right: Reusable Summary Card */}
           <aside className="lg:col-span-5 lg:pl-8">
-            <div className="rounded-3xl border border-[#dce6f0] bg-white p-6 sm:p-7 shadow-[0_18px_46px_rgba(6,32,53,0.06)]">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#062035]/50">
+            <div
+              className={
+                isOcean
+                  ? "relative rounded-[2rem] bg-[#0e476e] p-7 sm:p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(14,71,110,0.28)]"
+                  : "relative rounded-3xl border border-[#dce6f0] bg-white p-6 sm:p-7 text-[#062035] shadow-[0_18px_46px_rgba(6,32,53,0.06)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_54px_rgba(6,32,53,0.1)]"
+              }
+            >
+              {glanceBadge}
+              <p
+                className={`text-[11px] font-extrabold uppercase tracking-[0.18em] ${
+                  isOcean ? "text-[#b7dff7]" : "text-[#062035]/50"
+                }`}
+              >
                 {glanceTitle}
               </p>
 
-              <dl className="mt-4 divide-y divide-[#e8eff6] text-[14px]">
+              <dl
+                className={`mt-4 divide-y text-[14px] ${
+                  isOcean ? "divide-white/14" : "divide-[#e8eff6]"
+                }`}
+              >
                 {glanceRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-center justify-between gap-4 py-3.5"
+                    className={`flex items-center justify-between gap-4 py-3.5 rounded-lg transition-colors duration-150 ${
+                      isOcean
+                        ? "px-2.5 -mx-2.5 hover:bg-white/[0.08]"
+                        : "px-2 -mx-2 hover:bg-[#f6fafd]"
+                    }`}
                   >
-                    <dt className="shrink-0 font-medium text-[#062035]/60">
+                    <dt
+                      className={`shrink-0 font-medium ${
+                        isOcean ? "text-white/70" : "text-[#062035]/60"
+                      }`}
+                    >
                       {row.label}
                     </dt>
-                    <dd className="text-right font-extrabold text-[#062035]">
+                    <dd
+                      className={`text-right font-bold ${
+                        isOcean ? "text-white" : "text-[#062035]"
+                      }`}
+                    >
                       {row.value}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              {glanceFooter && <div className="mt-5">{glanceFooter}</div>}
+              {glanceFooter && <div className="mt-6">{glanceFooter}</div>}
             </div>
           </aside>
         </div>
