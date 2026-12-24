@@ -1,43 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView, useScroll } from "framer-motion";
-import {
-  ArrowRight,
-  Database,
-  Layers,
-  Lock,
-  Server,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import CargoShipHeroArt from "@/components/architecture/CargoShipHeroArt";
 import HeroRainCanvas from "@/components/architecture/HeroRainCanvas";
 import CargoStackSection from "@/components/architecture/CargoStackSection";
 import WatertightHullSection from "@/components/architecture/WatertightHullSection";
 import OwaspChecklistSection from "@/components/architecture/OwaspChecklistSection";
-
-const PRINCIPLES = [
-  {
-    icon: Lock,
-    title: "Security is architecture, not a patch",
-    body: "Authentication, authorization, input validation, and least-privilege database access are designed on day one — never bolted on before launch.",
-  },
-  {
-    icon: Layers,
-    title: "Simple boundaries beat over-engineering",
-    body: "Start with a clean modular monolith and crisp domain boundaries before splitting into microservices. Every abstraction has to earn its keep.",
-  },
-  {
-    icon: Database,
-    title: "Data integrity first",
-    body: "Constraints, transactions, foreign keys, and idempotency keys belong in the database and service layer so bad state is impossible to persist.",
-  },
-  {
-    icon: Server,
-    title: "Observable in production",
-    body: "Structured JSON logs, correlation IDs, health probes, and clear error contracts make debugging production incidents fast and calm.",
-  },
-];
+import LoadLineSection from "@/components/architecture/LoadLineSection";
 
 export default function ArchitectureClient() {
   const heroRef = useRef<HTMLElement>(null);
@@ -211,52 +182,8 @@ export default function ArchitectureClient() {
       {/* 4. Interactive OWASP Top 10 Checklist synced to Spring Boot Layers */}
       <OwaspChecklistSection />
 
-      {/* 5. Engineering Principles + CTA */}
-      <section
-        id="principles"
-        className="scroll-mt-24 w-full bg-[#062035] py-16 sm:py-22 text-white"
-      >
-        <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#89c2e6]">
-                Engineering Principles
-              </p>
-              <h2 className="mt-2 text-[1.85rem] sm:text-[2.45rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
-                Built for the engineers who maintain it next.
-              </h2>
-            </div>
-
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2.5 self-start rounded-full bg-[#89c2e6] px-6 py-3 text-[14px] font-extrabold text-[#062035] transition-colors hover:bg-[#9fd1f0]"
-            >
-              <span>Discuss your architecture</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {PRINCIPLES.map((p) => {
-              const Icon = p.icon;
-              return (
-                <div
-                  key={p.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
-                >
-                  <Icon className="h-5 w-5 text-[#89c2e6]" />
-                  <h3 className="mt-3.5 text-[17px] font-bold tracking-[-0.015em] text-white">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-[1.65] text-white/70">
-                    {p.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 5. Plimsoll Load Line Standards (flows straight into persistent FooterSection) */}
+      <LoadLineSection />
     </main>
   );
 }

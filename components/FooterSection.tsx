@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useInView } from "framer-motion";
 import { ArrowUp, Mail } from "lucide-react";
 import FooterSharkCanvas from "@/components/FooterSharkCanvas";
@@ -85,6 +86,9 @@ function LinkedinIcon() {
 export default function FooterSection() {
   const footerRef = useRef<HTMLElement>(null);
   const isInView = useInView(footerRef, { amount: 0.15 });
+  const pathname = usePathname();
+  const topWaveBg =
+    pathname === "/architecture" ? "bg-[#87c1e9]" : "bg-[#062035]";
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -95,10 +99,10 @@ export default function FooterSection() {
       ref={footerRef}
       className="relative w-full overflow-hidden bg-[#031524] text-white"
     >
-      {/* Subtle deep-ocean contour transition from Contact (#062035 -> #031524) */}
+      {/* Subtle deep-ocean contour transition into Footer (#031524) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none w-full overflow-hidden bg-[#062035] leading-none -mb-px"
+        className={`pointer-events-none w-full overflow-hidden ${topWaveBg} leading-none -mb-px`}
       >
         <svg
           viewBox="0 0 1440 44"

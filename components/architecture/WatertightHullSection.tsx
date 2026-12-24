@@ -744,32 +744,19 @@ export default function WatertightHullSection() {
         </div>
       </div>
 
-      {/* Sweeping Layered Ocean Wave Divider into OWASP (#b7dff7) */}
+      {/* Single Clean Ocean Wave Divider into OWASP (#ffffff) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 leading-none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-10 leading-none"
       >
         <svg
-          viewBox="0 0 1440 110"
+          viewBox="0 0 1440 80"
           preserveAspectRatio="none"
-          className="block h-[64px] sm:h-[86px] w-full"
+          className="block h-[48px] sm:h-[64px] w-full"
         >
-          {/* Soft translucent mid-ocean wave crest */}
           <path
-            d="M0 44 C260 8, 520 76, 820 42 C1100 10, 1290 62, 1440 34 V110 H0 Z"
-            fill="#4e9ed1"
-            fillOpacity="0.38"
-          />
-          {/* Secondary sky mist wave */}
-          <path
-            d="M0 64 C320 92, 640 28, 980 62 C1180 82, 1340 48, 1440 54 V110 H0 Z"
-            fill="#8ec9ec"
-            fillOpacity="0.62"
-          />
-          {/* Crisp foreground wave matching OWASP Ocean Sky Band (#b7dff7) */}
-          <path
-            d="M0 78 C360 106, 740 42, 1120 76 C1280 90, 1380 72, 1440 68 V110 H0 Z"
-            fill="#b7dff7"
+            d="M0 44 C320 72, 700 16, 1080 46 C1260 60, 1380 42, 1440 38 V80 H0 Z"
+            fill="#ffffff"
           />
         </svg>
       </div>

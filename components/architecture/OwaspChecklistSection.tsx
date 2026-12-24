@@ -152,6 +152,21 @@ export default function OwaspChecklistSection() {
       id="security"
       className="relative overflow-hidden scroll-mt-24 w-full bg-white pt-16 pb-26 sm:pt-22 sm:pb-30 text-[#062035]"
     >
+      {/* Subtle barely-there square grid (matches nautical chart grid across /architecture) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(6,32,53,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(6,32,53,0.032) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+        }}
+      />
+
       {/* Subtle Ambient Ocean Glow & Soft Floating Bubbles (zero text distraction!) */}
       <div
         aria-hidden="true"
@@ -510,24 +525,19 @@ export default function OwaspChecklistSection() {
         </div>
       </div>
 
-      {/* Sweeping Ocean Wave Divider into Engineering Principles (#062035) */}
+      {/* Single Clean Ocean Wave Divider into Load Line Section (#95cbf0) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 leading-none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px leading-none"
       >
         <svg
-          viewBox="0 0 1440 100"
+          viewBox="0 0 1440 80"
           preserveAspectRatio="none"
-          className="block h-[58px] sm:h-[78px] w-full"
+          className="block h-[48px] sm:h-[64px] w-full"
         >
           <path
-            d="M0 38 C280 76, 620 12, 960 48 C1180 72, 1330 28, 1440 36 V100 H0 Z"
-            fill="#9fd1ee"
-            fillOpacity="0.45"
-          />
-          <path
-            d="M0 58 C340 26, 700 84, 1080 54 C1260 40, 1380 58, 1440 52 V100 H0 Z"
-            fill="#062035"
+            d="M0 44 C340 16, 720 72, 1100 38 C1280 22, 1380 42, 1440 36 V80 H0 Z"
+            fill="#95cbf0"
           />
         </svg>
       </div>
