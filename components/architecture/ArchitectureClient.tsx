@@ -13,6 +13,8 @@ import {
 import CargoShipHeroArt from "@/components/architecture/CargoShipHeroArt";
 import HeroRainCanvas from "@/components/architecture/HeroRainCanvas";
 import CargoStackSection from "@/components/architecture/CargoStackSection";
+import WatertightHullSection from "@/components/architecture/WatertightHullSection";
+import OwaspChecklistSection from "@/components/architecture/OwaspChecklistSection";
 
 const PRINCIPLES = [
   {
@@ -203,7 +205,13 @@ export default function ArchitectureClient() {
       {/* 2. Interactive "What's in the cargo." Tech Stack + Synced Pill Filter Bar */}
       <CargoStackSection />
 
-      {/* 3. Engineering Principles + CTA */}
+      {/* 3. Option C Minimal Dry-Dock Cutaway — Watertight Compartments */}
+      <WatertightHullSection />
+
+      {/* 4. Interactive OWASP Top 10 Checklist synced to Spring Boot Layers */}
+      <OwaspChecklistSection />
+
+      {/* 5. Engineering Principles + CTA */}
       <section
         id="principles"
         className="scroll-mt-24 w-full bg-[#062035] py-16 sm:py-22 text-white"

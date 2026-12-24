@@ -16,6 +16,7 @@ interface ServicesKoiCanvasProps {
   cardRefs: RefObject<(HTMLDivElement | null)[]>;
   activeIndex: number;
   isDarkCard: boolean;
+  calm?: boolean;
 }
 
 const SEG_COUNT = 18;
@@ -31,8 +32,13 @@ export default function ServicesKoiCanvas({
   cardRefs,
   activeIndex,
   isDarkCard,
+  calm = false,
 }: ServicesKoiCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const calmRef = useRef(calm);
+  useEffect(() => {
+    calmRef.current = calm;
+  }, [calm]);
   const activeIndexRef = useRef(activeIndex);
   const isDarkRef = useRef(isDarkCard);
 
@@ -470,24 +476,41 @@ export default function ServicesKoiCanvas({
       lastTime = now;
 
       const home = getCardHome(activeIndexRef.current);
-      koi.orbitT += dt * 0.68;
-      const targetX = home.cx + Math.cos(koi.orbitT) * home.rx;
-      const targetY = home.cy + Math.sin(koi.orbitT * 2) * home.ry * 0.65;
+      let dist = 0;
+      if (calmRef.current) {
+        // Straight continuous glide left -> right (ZERO U-turns, ZERO curling into a ball!)
+        const laneW = container.clientWidth || 520;
+        koi.phase += dt * 5.0;
+        koi.angle = Math.cos(koi.phase * 0.14) * 0.08;
+        koi.x += 58 * dt;
+        koi.y = home.cy + Math.sin(koi.phase * 0.14) * 10;
+        if (koi.x > laneW + 130) {
+          koi.x = -120;
+          for (let i = 0; i < SEG_COUNT; i++) {
+            koi.spine[i].x = koi.x - i * SEG_LEN;
+            koi.spine[i].y = koi.y;
+          }
+        }
+      } else {
+        koi.orbitT += dt * 0.68;
+        const targetX = home.cx + Math.cos(koi.orbitT) * home.rx;
+        const targetY = home.cy + Math.sin(koi.orbitT * 2) * home.ry * 0.65;
 
-      const dx = targetX - koi.x;
-      const dy = targetY - koi.y;
-      const dist = Math.hypot(dx, dy);
+        const dx = targetX - koi.x;
+        const dy = targetY - koi.y;
+        dist = Math.hypot(dx, dy);
 
-      const desiredAngle = Math.atan2(dy, dx);
-      const angleDiff = normalizeAngle(desiredAngle - koi.angle);
-      const turnSpeed = dist > 95 ? 5.2 : 2.5;
-      koi.angle += angleDiff * Math.min(1, dt * turnSpeed);
+        const desiredAngle = Math.atan2(dy, dx);
+        const angleDiff = normalizeAngle(desiredAngle - koi.angle);
+        const turnSpeed = dist > 95 ? 5.2 : 2.5;
+        koi.angle += angleDiff * Math.min(1, dt * turnSpeed);
 
-      const speed = dist > 110 ? Math.min(350, 125 + dist * 1.15) : 68;
-      koi.phase += dt * (dist > 110 ? 13.5 : 6.0);
+        const speed = dist > 110 ? Math.min(350, 125 + dist * 1.15) : 68;
+        koi.phase += dt * (dist > 110 ? 13.5 : 6.0);
 
-      koi.x += Math.cos(koi.angle) * speed * dt;
-      koi.y += Math.sin(koi.angle) * speed * dt;
+        koi.x += Math.cos(koi.angle) * speed * dt;
+        koi.y += Math.sin(koi.angle) * speed * dt;
+      }
 
       // 18-segment follow-the-leader IK spine with smooth S-curve swimming undulation
       koi.spine[0].x = koi.x;
