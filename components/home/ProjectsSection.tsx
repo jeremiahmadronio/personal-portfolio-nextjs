@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, type PanInfo, useInView } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { ProjectMockup, type ProjectId } from "@/components/ProjectMockups";
-import ProjectsJellyfishCanvas from "@/components/ProjectsJellyfishCanvas";
+import { ProjectMockup, type ProjectId } from "@/components/home/ProjectMockups";
+import ProjectsJellyfishCanvas from "@/components/home/ProjectsJellyfishCanvas";
 
 interface ProjectItem {
   id: ProjectId;

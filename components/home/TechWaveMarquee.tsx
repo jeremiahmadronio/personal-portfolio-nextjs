@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import MarqueeFishCanvas from "@/components/MarqueeFishCanvas";
+import MarqueeFishCanvas from "@/components/home/MarqueeFishCanvas";
 
 interface TechItem {
   name: string;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight, Check, Copy } from "lucide-react";
-import ContactTurtlesCanvas from "@/components/ContactTurtlesCanvas";
+import ContactTurtlesCanvas from "@/components/home/ContactTurtlesCanvas";
 
 const CONTACT_EMAIL = "jeremiahmadronio2003@gmail.com";
 

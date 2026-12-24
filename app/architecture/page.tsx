@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ArchitectureClient from "@/components/ArchitectureClient";
+import ArchitectureClient from "@/components/architecture/ArchitectureClient";
 
 export const metadata: Metadata = {
   title: "Architecture & Tech Stack — Jeremiah",

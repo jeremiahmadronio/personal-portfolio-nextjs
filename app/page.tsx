@@ -1,8 +1,8 @@
-import HeroSection from "@/components/HeroSection";
-import ServicesSection from "@/components/ServicesSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import TechWaveMarquee from "@/components/TechWaveMarquee";
-import ContactSection from "@/components/ContactSection";
+import HeroSection from "@/components/home/HeroSection";
+import ServicesSection from "@/components/home/ServicesSection";
+import ProjectsSection from "@/components/home/ProjectsSection";
+import TechWaveMarquee from "@/components/home/TechWaveMarquee";
+import ContactSection from "@/components/home/ContactSection";
 
 export default function Home() {
   return (
