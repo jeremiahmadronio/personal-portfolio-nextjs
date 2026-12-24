@@ -203,7 +203,7 @@ function LevelContainer({ c }: { c: ContainerSpec }) {
 }
 
 // 57 steel chain links dropping from y=240 deep into the white 2nd section (#blueprints)
-const CHAIN_LINKS = Array.from({ length: 57 }, (_, i) => i);
+const CHAIN_LINKS = Array.from({ length: 12 }, (_, i) => i);
 
 export default function CargoShipHeroArt({
   scrollProgress,
@@ -213,23 +213,24 @@ export default function CargoShipHeroArt({
   const wrapRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(wrapRef, { amount: 0.05 });
 
-  // Smooth spring response to user scroll
+  // Gentle calm spring so the ship glides slowly right (never too fast, never vanishes!)
   const smoothProgress = useSpring(scrollProgress, {
-    stiffness: 110,
-    damping: 24,
-    mass: 0.35,
+    stiffness: 75,
+    damping: 26,
+    mass: 0.55,
+    restDelta: 0.0005,
   });
 
-  // Phase 1 (0 -> 0.42): Anchor rises cleanly from deep inside the 2nd section up into the hawsepipe
-  const anchorLiftY = useTransform(smoothProgress, [0, 0.42], [0, -364]);
+  // Subtle calm anchor reel on scroll (stays cleanly inside the Hero!)
+  const anchorLiftY = useTransform(smoothProgress, [0, 0.65], [0, -60]);
 
-  // Phase 2 (0.28 -> 1.0): Ship sails forward to the RIGHT completely off-screen like a passing car
-  const shipSailX = useTransform(smoothProgress, [0.28, 1], [0, 960]);
+  // Measured, slow rightward glide — "sakto lang", never shoots off or leaves an empty wave!
+  const shipSailX = useTransform(smoothProgress, [0.08, 1], [0, 190]);
 
   return (
     <div
       ref={wrapRef}
-      className="relative w-full max-w-[720px] lg:ml-auto lg:translate-x-4 select-none"
+      className="relative w-full max-w-[720px] lg:ml-auto lg:translate-x-10 select-none"
     >
       <svg
         viewBox="0 0 700 340"
@@ -643,7 +644,7 @@ export default function CargoShipHeroArt({
               strokeWidth="1.2"
             />
 
-            {/* Scroll-Driven Long Anchor Chain + Heavy Steel Anchor reaching deep into the 2nd section */}
+            {/* Short Anchor Chain + Heavy Steel Anchor staying strictly inside the Hero ocean */}
             <g clipPath="url(#hawsepipeClip)">
               <motion.g style={{ y: anchorLiftY }}>
                 {CHAIN_LINKS.map((idx) => (
@@ -654,19 +655,19 @@ export default function CargoShipHeroArt({
                     rx={idx % 2 === 0 ? 2.5 : 1.5}
                     ry="3.8"
                     fill="none"
-                    stroke={idx < 16 ? "#9fd4f4" : "#0e476e"}
+                    stroke="#9fd4f4"
                     strokeWidth="1.6"
                   />
                 ))}
 
-                {/* Heavy Steel Anchor resting clearly deep in the white 2nd section at rest */}
-                <g transform="translate(0, 362)">
+                {/* Heavy Steel Anchor resting cleanly inside the Hero navy water */}
+                <g transform="translate(0, 72)">
                   <circle
                     cx="608"
                     cy="260"
                     r="4.2"
                     fill="none"
-                    stroke="#0e476e"
+                    stroke="#7ec2ea"
                     strokeWidth="2.2"
                   />
                   <line
