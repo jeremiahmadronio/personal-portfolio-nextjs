@@ -33,6 +33,9 @@ interface CargoContainer {
 
 const DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+
 const CARGO_TABS: { id: CargoId; label: string }[] = [
   { id: "backend", label: "Backend" },
   { id: "data", label: "Data" },
@@ -55,29 +58,56 @@ const CONTAINERS: Record<CargoId, CargoContainer> = {
     textClass: "text-white",
     mutedClass: "text-[#9fd4f4]/80",
     stripeColor: "rgba(137, 194, 230, 0.11)",
-    tools: [
-      { name: "Java 21", iconUrl: `${DEVICON_BASE}/java/java-original.svg` },
-      {
-        name: "Spring Boot",
-        iconUrl: `${DEVICON_BASE}/spring/spring-original.svg`,
-      },
-      {
-        name: "REST / OpenAPI",
-        iconUrl: `${DEVICON_BASE}/openapi/openapi-original.svg`,
-      },
-      {
-        name: "Spring Data JPA",
-        iconUrl: `${DEVICON_BASE}/spring/spring-original.svg`,
-      },
-      {
-        name: "Maven / Gradle",
-        iconUrl: `${DEVICON_BASE}/maven/maven-original.svg`,
-      },
-      {
-        name: "JUnit 5 & Mockito",
-        iconUrl: `${DEVICON_BASE}/junit/junit-original.svg`,
-      },
-    ],
+    tools: IS_FREELANCE_MODE
+      ? [
+          {
+            name: "Python",
+            iconUrl: `${DEVICON_BASE}/python/python-original.svg`,
+          },
+          {
+            name: "Node.js",
+            iconUrl: `${DEVICON_BASE}/nodejs/nodejs-original.svg`,
+          },
+          {
+            name: "REST / OpenAPI",
+            iconUrl: `${DEVICON_BASE}/openapi/openapi-original.svg`,
+          },
+          {
+            name: "Web Scraping",
+            iconUrl: `${DEVICON_BASE}/playwright/playwright-original.svg`,
+          },
+          {
+            name: "WordPress",
+            iconUrl: `${DEVICON_BASE}/wordpress/wordpress-plain.svg`,
+          },
+          {
+            name: "Java & Spring",
+            iconUrl: `${DEVICON_BASE}/spring/spring-original.svg`,
+          },
+        ]
+      : [
+          { name: "Java 21", iconUrl: `${DEVICON_BASE}/java/java-original.svg` },
+          {
+            name: "Spring Boot",
+            iconUrl: `${DEVICON_BASE}/spring/spring-original.svg`,
+          },
+          {
+            name: "REST / OpenAPI",
+            iconUrl: `${DEVICON_BASE}/openapi/openapi-original.svg`,
+          },
+          {
+            name: "Spring Data JPA",
+            iconUrl: `${DEVICON_BASE}/spring/spring-original.svg`,
+          },
+          {
+            name: "Maven / Gradle",
+            iconUrl: `${DEVICON_BASE}/maven/maven-original.svg`,
+          },
+          {
+            name: "JUnit 5 & Mockito",
+            iconUrl: `${DEVICON_BASE}/junit/junit-original.svg`,
+          },
+        ],
   },
   data: {
     id: "data",
@@ -116,23 +146,44 @@ const CONTAINERS: Record<CargoId, CargoContainer> = {
     textClass: "text-white",
     mutedClass: "text-[#bae6fd]/80",
     stripeColor: "rgba(255, 255, 255, 0.09)",
-    tools: [
-      { name: "React", iconUrl: `${DEVICON_BASE}/react/react-original.svg` },
-      {
-        name: "TypeScript",
-        iconUrl: `${DEVICON_BASE}/typescript/typescript-original.svg`,
-      },
-      {
-        name: "Tailwind CSS",
-        iconUrl: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
-      },
-      { name: "HTML", iconUrl: `${DEVICON_BASE}/html5/html5-original.svg` },
-      { name: "CSS", iconUrl: `${DEVICON_BASE}/css3/css3-original.svg` },
-      {
-        name: "JavaScript",
-        iconUrl: `${DEVICON_BASE}/javascript/javascript-original.svg`,
-      },
-    ],
+    tools: IS_FREELANCE_MODE
+      ? [
+          { name: "React", iconUrl: `${DEVICON_BASE}/react/react-original.svg` },
+          {
+            name: "Next.js",
+            iconUrl: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
+          },
+          {
+            name: "TypeScript",
+            iconUrl: `${DEVICON_BASE}/typescript/typescript-original.svg`,
+          },
+          {
+            name: "Tailwind CSS",
+            iconUrl: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+          },
+          { name: "HTML", iconUrl: `${DEVICON_BASE}/html5/html5-original.svg` },
+          {
+            name: "CSS / JS",
+            iconUrl: `${DEVICON_BASE}/javascript/javascript-original.svg`,
+          },
+        ]
+      : [
+          { name: "React", iconUrl: `${DEVICON_BASE}/react/react-original.svg` },
+          {
+            name: "TypeScript",
+            iconUrl: `${DEVICON_BASE}/typescript/typescript-original.svg`,
+          },
+          {
+            name: "Tailwind CSS",
+            iconUrl: `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+          },
+          { name: "HTML", iconUrl: `${DEVICON_BASE}/html5/html5-original.svg` },
+          { name: "CSS", iconUrl: `${DEVICON_BASE}/css3/css3-original.svg` },
+          {
+            name: "JavaScript",
+            iconUrl: `${DEVICON_BASE}/javascript/javascript-original.svg`,
+          },
+        ],
   },
   devops: {
     id: "devops",
@@ -163,6 +214,10 @@ const CONTAINERS: Record<CargoId, CargoContainer> = {
       {
         name: "Postman",
         iconUrl: `${DEVICON_BASE}/postman/postman-original.svg`,
+      },
+      {
+        name: "DigitalOcean",
+        iconUrl: `${DEVICON_BASE}/digitalocean/digitalocean-original.svg`,
       },
     ],
   },

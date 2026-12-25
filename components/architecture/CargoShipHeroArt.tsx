@@ -13,6 +13,9 @@ interface ContainerSpec {
   textColor?: string;
 }
 
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+
 const CONTAINERS: ContainerSpec[] = [
   // Bottom row (Core Backend, Data & Infra — matched to What's in the cargo. palette)
   {
@@ -46,7 +49,7 @@ const CONTAINERS: ContainerSpec[] = [
     textColor: "#062035",
   },
   {
-    label: "JWT · RBAC",
+    label: IS_FREELANCE_MODE ? "REST API" : "JWT · RBAC",
     col: 3,
     row: 0,
     frontTop: "#0e4a73",
@@ -56,7 +59,7 @@ const CONTAINERS: ContainerSpec[] = [
     textColor: "#f0f9ff",
   },
   {
-    label: "Docker",
+    label: IS_FREELANCE_MODE ? "WordPress" : "Docker",
     col: 4,
     row: 0,
     frontTop: "#dce6ef",
@@ -87,7 +90,7 @@ const CONTAINERS: ContainerSpec[] = [
     textColor: "#062035",
   },
   {
-    label: "Tailwind CSS",
+    label: IS_FREELANCE_MODE ? "Next.js" : "Tailwind CSS",
     col: 2,
     row: 1,
     frontTop: "#aad7f4",
@@ -97,7 +100,7 @@ const CONTAINERS: ContainerSpec[] = [
     textColor: "#062035",
   },
   {
-    label: "Spring Sec.",
+    label: IS_FREELANCE_MODE ? "Python" : "Spring Sec.",
     col: 3,
     row: 1,
     frontTop: "#08243b",
@@ -107,7 +110,7 @@ const CONTAINERS: ContainerSpec[] = [
     textColor: "#f0f9ff",
   },
   {
-    label: "Git",
+    label: IS_FREELANCE_MODE ? "Scraping" : "Git",
     col: 4,
     row: 1,
     frontTop: "#d6e1eb",
@@ -139,55 +142,21 @@ function LevelContainer({ c }: { c: ContainerSpec }) {
       <polygon
         points={`${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}`}
         fill={c.roof}
-        stroke="#bae6fd"
-        strokeOpacity="0.45"
-        strokeWidth="0.8"
       />
       <polygon
         points={`${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}`}
         fill={c.side}
-        stroke="#7dd3fc"
-        strokeOpacity="0.28"
-        strokeWidth="0.7"
       />
       <rect
         x={x}
         y={y}
         width={w}
         height={h}
-        rx="1.5"
-        fill={`url(#${gradId})`}
+        rx="2"
+        fill={c.frontTop}
         stroke="#bae6fd"
-        strokeOpacity="0.52"
-        strokeWidth="0.9"
-      />
-
-      {[12, 22, 32, 42, 52, 62].map((rx) => (
-        <line
-          key={rx}
-          x1={x + rx}
-          y1={y + 4}
-          x2={x + rx}
-          y2={y + h - 4}
-          stroke="#041524"
-          strokeOpacity="0.16"
-          strokeWidth="1.1"
-        />
-      ))}
-
-      <circle cx={x + 4} cy={y + 4} r="1" fill="#e0f2fe" fillOpacity="0.45" />
-      <circle cx={x + w - 4} cy={y + 4} r="1" fill="#e0f2fe" fillOpacity="0.45" />
-      <circle cx={x + 4} cy={y + h - 4} r="1" fill="#e0f2fe" fillOpacity="0.35" />
-      <circle cx={x + w - 4} cy={y + h - 4} r="1" fill="#e0f2fe" fillOpacity="0.35" />
-
-      <line
-        x1={x + 3}
-        y1={y + 1.2}
-        x2={x + w - 3}
-        y2={y + 1.2}
-        stroke="#e0f2fe"
-        strokeOpacity="0.42"
-        strokeWidth="1"
+        strokeOpacity="0.22"
+        strokeWidth="0.8"
       />
 
       <text
@@ -419,26 +388,6 @@ export default function CargoShipHeroArt() {
               strokeLinejoin="round"
             />
 
-            {/* Bulkhead horizontal channel rails */}
-            <line
-              x1="82"
-              y1="227"
-              x2="570"
-              y2="227"
-              stroke="#7dd3fc"
-              strokeOpacity="0.22"
-              strokeWidth="1"
-            />
-            <line
-              x1="84"
-              y1="265"
-              x2="572"
-              y2="265"
-              stroke="#7dd3fc"
-              strokeOpacity="0.24"
-              strokeWidth="1.1"
-            />
-
             {/* Clean ocean-blue waterline stripe */}
             <path
               d="M56 280 H613"
@@ -447,7 +396,7 @@ export default function CargoShipHeroArt() {
               strokeWidth="1.4"
             />
 
-            {/* 3 Inset Core Architecture Foundation Plates with Corner Rivets */}
+            {/* 3 Clean Flat Core Architecture Foundation Labels */}
             {[
               { x: 96, w: 138, label: "SOLID Principles" },
               { x: 256, w: 138, label: "Design Patterns" },
@@ -459,17 +408,13 @@ export default function CargoShipHeroArt() {
                   y={232}
                   width={p.w}
                   height={28}
-                  rx="4"
+                  rx="6"
                   fill="#04182b"
-                  fillOpacity="0.92"
+                  fillOpacity="0.88"
                   stroke="#5cb8eb"
-                  strokeOpacity="0.58"
+                  strokeOpacity="0.35"
                   strokeWidth="1"
                 />
-                <circle cx={p.x + 5.5} cy={237.5} r="1.25" fill="#7dd3fc" fillOpacity="0.5" />
-                <circle cx={p.x + p.w - 5.5} cy={237.5} r="1.25" fill="#7dd3fc" fillOpacity="0.5" />
-                <circle cx={p.x + 5.5} cy={254.5} r="1.25" fill="#7dd3fc" fillOpacity="0.5" />
-                <circle cx={p.x + p.w - 5.5} cy={254.5} r="1.25" fill="#7dd3fc" fillOpacity="0.5" />
 
                 <text
                   x={p.x + p.w / 2}
@@ -483,41 +428,6 @@ export default function CargoShipHeroArt() {
                 >
                   {p.label}
                 </text>
-              </g>
-            ))}
-
-            {/* Raised Vertical Steel Bulkhead Seam Dividers */}
-            {[245, 405].map((dx) => (
-              <g key={dx}>
-                <line
-                  x1={dx + 1.8}
-                  y1={227}
-                  x2={dx + 1.8}
-                  y2={273}
-                  stroke="#020c17"
-                  strokeOpacity="0.7"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1={dx}
-                  y1={227}
-                  x2={dx}
-                  y2={273}
-                  stroke="#5cb8eb"
-                  strokeOpacity="0.72"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1={dx - 0.5}
-                  y1={229}
-                  x2={dx - 0.5}
-                  y2={262}
-                  stroke="#e0f2fe"
-                  strokeOpacity="0.32"
-                  strokeWidth="0.9"
-                />
               </g>
             ))}
 

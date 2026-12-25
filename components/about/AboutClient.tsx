@@ -12,6 +12,9 @@ import AboutOctopusAccent from "./AboutOctopusAccent";
 import AboutStarfishAccent from "./AboutStarfishAccent";
 import AboutJellyfishAccent from "./AboutJellyfishAccent";
 
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+
 const CERT_NOTES: Record<string, string> = {
   "Ethical Hacking Essentials (E|HE)": "AppSec & pen-testing basics!",
   "eGovPH Hackathon 2026": "Team Fakebitz — Top 30!",
@@ -30,17 +33,28 @@ const STEP_NOTES: Record<string, string> = {
 const PROFILE = {
   fullName: "Jeremiah D. Madronio",
   location: "Quezon City, PH (UTC+8)",
-  role: "Full-Stack Software Engineer (Backend & App Security)",
+  role: IS_FREELANCE_MODE
+    ? "Full-Stack Developer (Web Apps, APIs & Automation)"
+    : "Full-Stack Software Engineer (Backend & App Security)",
   education: "BS Information Technology, STI College Novaliches",
   email: "jeremiahmadronio2003@gmail.com",
-  stack: [
-    "Java",
-    "Spring Boot",
-    "PostgreSQL",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-  ],
+  stack: IS_FREELANCE_MODE
+    ? [
+        "Java",
+        "Spring Boot",
+        "React",
+        "Next.js",
+        "Python",
+        "WordPress",
+      ]
+    : [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+      ],
 } as const;
 
 const STACK_NOTES: Record<string, string> = {
@@ -48,40 +62,74 @@ const STACK_NOTES: Record<string, string> = {
   "Spring Boot": "Spring Boot: layered backends!",
   PostgreSQL: "PostgreSQL: reliable schemas!",
   React: "React: snappy web UIs!",
+  "Next.js": "Next.js: fast full-stack apps!",
   TypeScript: "TypeScript: fewer bugs!",
+  Python: "Python: scripts & scraping!",
+  WordPress: "WordPress: quick client sites!",
   "Tailwind CSS": "Tailwind: crisp layouts!",
 };
 
-const HOW_I_BUILD = [
-  {
-    number: "01",
-    title: "Plan first",
-    description:
-      "I talk through who uses the app and what problem needs fixing before writing code.",
-    accent: false,
-  },
-  {
-    number: "02",
-    title: "Structure cleanly",
-    description:
-      "I organize the backend and UI into clear parts so future updates stay easy.",
-    accent: false,
-  },
-  {
-    number: "03",
-    title: "Build safely",
-    description:
-      "I add login checks, permissions, and input rules early to protect user data.",
-    accent: true,
-  },
-  {
-    number: "04",
-    title: "Test & ship",
-    description:
-      "I check real scenarios, fix rough edges, and release software people can rely on.",
-    accent: false,
-  },
-] as const;
+const HOW_I_BUILD = IS_FREELANCE_MODE
+  ? ([
+      {
+        number: "01",
+        title: "Listen first",
+        description:
+          "We talk through what you need, what's broken, and your timeline before I start.",
+        accent: false,
+      },
+      {
+        number: "02",
+        title: "Keep it simple",
+        description:
+          "I build clean, straightforward features so your app is fast and easy for your team to use.",
+        accent: false,
+      },
+      {
+        number: "03",
+        title: "Protect your data",
+        description:
+          "I add proper logins, user permissions, and safe checks so your business data stays protected.",
+        accent: true,
+      },
+      {
+        number: "04",
+        title: "Test & hand off",
+        description:
+          "I double-check real workflows, fix rough edges, and help you deploy with clear notes.",
+        accent: false,
+      },
+    ] as const)
+  : ([
+      {
+        number: "01",
+        title: "Understand first",
+        description:
+          "I map out user needs, edge cases, and data flow before writing code.",
+        accent: false,
+      },
+      {
+        number: "02",
+        title: "Structure cleanly",
+        description:
+          "I separate API, business logic, and data layers so the codebase stays easy to maintain.",
+        accent: false,
+      },
+      {
+        number: "03",
+        title: "Secure by default",
+        description:
+          "I build auth, RBAC permissions, validation, and parameterized queries in from the start.",
+        accent: true,
+      },
+      {
+        number: "04",
+        title: "Test & ship",
+        description:
+          "I test key flows with JUnit and real scenarios, then deploy cleanly via Docker and CI/CD.",
+        accent: false,
+      },
+    ] as const);
 
 export default function AboutClient() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
@@ -215,9 +263,9 @@ export default function AboutClient() {
               </h1>
 
               <p className="mt-5 max-w-md text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[#3b5d76]">
-                A software engineer from Quezon City who enjoys building
-                helpful, dependable web apps. I care about keeping things
-                simple, easy to use, and safe for the people who rely on them.
+                {IS_FREELANCE_MODE
+                  ? "A full-stack developer from Quezon City who helps teams build web apps, fix broken features, and automate repetitive work. I keep communication clear and the code easy to maintain."
+                  : "A software engineer from Quezon City who builds clean, dependable web apps. I care about readable backend code, practical security, and software that teams can easily maintain."}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -600,15 +648,22 @@ export default function AboutClient() {
               </div>
             </div>
 
-            {/* Block 4: Ice Blue — Projects */}
+            {/* Block 4: Ice Blue — Projects / Problems Solved */}
             <div className="flex flex-col justify-between rounded-[2rem] bg-[#e5ebf1] p-7 sm:p-8 text-[#062035] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(6,32,53,0.1)] lg:col-span-4">
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0e476e]">
-                  Shipped work
+                  {IS_FREELANCE_MODE ? "Track record" : "Shipped work"}
                 </p>
                 <p className="mt-2 text-[1.45rem] sm:text-[1.6rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#062035]">
-                  {PROJECTS.length} featured systems
+                  {IS_FREELANCE_MODE
+                    ? "25+ problems solved"
+                    : `${PROJECTS.length} featured systems`}
                 </p>
+                {IS_FREELANCE_MODE && (
+                  <p className="mt-1 text-[12px] font-medium text-[#062035]/60">
+                    Fixes, scripts &amp; client gigs
+                  </p>
+                )}
               </div>
               <div className="mt-5">
                 <Link

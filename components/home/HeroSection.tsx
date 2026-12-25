@@ -291,6 +291,33 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
+      {/* Soft hazy distant coastal hills across the horizon (matching /about & /projects palette) */}
+      <svg
+        viewBox="0 0 1440 200"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[32px] z-[1] h-[110px] w-full sm:h-[145px]"
+      >
+        {/* Distant hazy ridge spanning gently across left and right */}
+        <path
+          d="M0 118 C140 76, 260 98, 390 120 C520 142, 680 156, 840 146 C1000 136, 1160 88, 1300 78 C1365 74, 1410 84, 1440 94 V200 H0 Z"
+          fill="#a9d1e0"
+          fillOpacity="0.42"
+        />
+        {/* Closer soft coastal hills framing left sailboat and right lighthouse */}
+        <path
+          d="M0 148 C95 112, 195 130, 300 152 C380 168, 440 178, 520 200 H0 Z"
+          fill="#78adc0"
+          fillOpacity="0.32"
+        />
+        <path
+          d="M960 200 C1080 164, 1180 126, 1295 114 C1355 108, 1405 118, 1440 126 V200 Z"
+          fill="#78adc0"
+          fillOpacity="0.34"
+        />
+      </svg>
+
       {/* Left Sailboat Illustration gently bobbing in the water */}
       <motion.svg
         viewBox="0 0 180 185"

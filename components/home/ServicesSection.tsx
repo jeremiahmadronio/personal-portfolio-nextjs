@@ -91,8 +91,8 @@ const FREELANCE_SERVICES: ServiceItem[] = [
     number: "01",
     title: "Custom Web Apps",
     description:
-      "From admin dashboards to full internal systems, I build end-to-end web apps tailored to how your team actually works.",
-    tags: ["Web Apps", "Dashboards", "Internal Tools"],
+      "From admin dashboards and SEO-ready sites to full internal systems, I build end-to-end web apps tailored to how your team actually works.",
+    tags: ["Web Apps", "Dashboards", "Internal Tools", "SEO"],
     isDark: true,
     bgClass: "bg-[#062035]",
     textClass: "text-white",
@@ -107,8 +107,8 @@ const FREELANCE_SERVICES: ServiceItem[] = [
     number: "02",
     title: "Bug Fixes & Updates",
     description:
-      "Stuck with broken features, failing APIs, or messy code? I find the root cause and fix it without breaking the rest of your app.",
-    tags: ["Bug Fixes", "API Fixes", "Code Cleanup"],
+      "Stuck with broken features, failing APIs, or messy code? I handle API integrations, find the root cause, and fix issues without breaking the rest of your app.",
+    tags: ["Bug Fixes", "API Integrations", "Code Cleanup"],
     isDark: false,
     bgClass: "bg-[#89c2e6]",
     textClass: "text-[#062035]",
@@ -137,8 +137,8 @@ const FREELANCE_SERVICES: ServiceItem[] = [
     number: "04",
     title: "Upgrades & Maintenance",
     description:
-      "I clean up slow apps, improve messy databases, and set up automated tests and deployments so updates stay stress-free.",
-    tags: ["Performance", "Database", "CI/CD"],
+      "I clean up slow apps, automate tasks with web scraping, improve messy databases, and set up automated tests and deployments so updates stay stress-free.",
+    tags: ["Performance", "Web Scraping", "Database", "CI/CD"],
     isDark: false,
     bgClass: "bg-[#e5ebf1]",
     textClass: "text-[#062035]",

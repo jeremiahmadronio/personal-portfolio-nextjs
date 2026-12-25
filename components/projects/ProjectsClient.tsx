@@ -8,6 +8,9 @@ import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { PROJECTS, PROJECT_TYPES, type ProjectType } from "@/lib/projects";
 import PortHarborBackdrop from "@/components/projects/PortHarborBackdrop";
 
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+
 export default function ProjectsClient() {
   const [filter, setFilter] = useState<ProjectType>("Management System");
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -46,7 +49,7 @@ export default function ProjectsClient() {
     <main className="relative w-full overflow-x-clip bg-[#062035] text-[#062035]">
       {/* 1. Pale Sky-Blue Harbor Hero with Port Cranes & Pier (Sequel to Architecture Cargo) */}
       <section
-        className="relative isolate w-full overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-18 lg:min-h-[650px] flex items-end"
+        className="relative isolate w-full overflow-hidden pt-28 pb-16 sm:pt-30 sm:pb-20 lg:min-h-[640px] flex items-center"
         style={{
           backgroundImage:
             "linear-gradient(180deg, #b8e0f8 0%, #cbe7f8 46%, #e4f3fc 100%)",
@@ -57,7 +60,7 @@ export default function ProjectsClient() {
         <div className="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Copy Column */}
-            <div className="lg:col-span-5 lg:pb-12">
+            <div className="lg:col-span-5 lg:pb-4">
               <h1 className="text-[2.65rem] sm:text-[3.55rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#062035]">
                 Projects I&apos;ve{" "}
                 <span className="relative inline-block text-[#0e476e]">
@@ -79,25 +82,32 @@ export default function ProjectsClient() {
               </h1>
 
               <p className="mt-5 max-w-lg text-[15px] sm:text-[16px] leading-[1.68] text-[#062035]/78">
-                From the cargo stack in Architecture to systems docked in real
-                workflows. Open any project for how it was built and structured.
+                {IS_FREELANCE_MODE
+                  ? "Web apps, dashboards, and internal tools built for real teams and businesses. Open any project to see what it does and how it works."
+                  : "Full-stack web systems designed, built, and secured end to end. Open any project to see the architecture, database schema, and key decisions."}
               </p>
 
-              <ul className="mt-6 flex flex-col gap-3 text-[14.5px] font-medium text-[#062035]/90">
+              <ul className="mt-6 flex flex-col gap-2.5 text-[14.5px] font-medium text-[#062035]/88">
                 <li className="flex items-center gap-2.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#062035] text-[#89c2e6]">
-                    <Check className="h-3 w-3 stroke-[3]" />
-                  </span>
+                  <Check
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-[#0e6ca8] stroke-[2.5]"
+                  />
                   <span>
-                    Clean layered architecture, RBAC, and relational schemas
+                    {IS_FREELANCE_MODE
+                      ? "Simple, fast interfaces built around how your team actually works"
+                      : "Clean layered architecture, RBAC, and normalized PostgreSQL schemas"}
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#062035] text-[#89c2e6]">
-                    <Check className="h-3 w-3 stroke-[3]" />
-                  </span>
+                  <Check
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-[#0e6ca8] stroke-[2.5]"
+                  />
                   <span>
-                    Built to solve real business and civic operational workflows
+                    {IS_FREELANCE_MODE
+                      ? "Some client builds and fixes are kept private under NDA"
+                      : "Built to solve real operational and civic workflows"}
                   </span>
                 </li>
               </ul>
@@ -121,7 +131,7 @@ export default function ProjectsClient() {
             </div>
 
             {/* Right Interactive 3D Perspective Showcase suspended cleanly beneath the crane boom */}
-            <div className="relative lg:col-span-7 flex items-end justify-center lg:justify-start lg:pl-2 lg:pr-24 pt-6 lg:pt-22 pb-4">
+            <div className="relative lg:col-span-7 flex items-end justify-center lg:justify-start lg:pl-2 lg:pr-24 pt-6 lg:pt-28 pb-4">
               <div
                 ref={showcaseRef}
                 onPointerMove={handlePointerMove}
@@ -139,36 +149,21 @@ export default function ProjectsClient() {
                       "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
                   }}
                 >
-                  {/* Crane hoist cables + spreader bar connecting flush to the boom trolley strictly BEHIND all 3D screens */}
+                  {/* Clean minimal hoist cables + flat spreader bar connecting to the simplified crane trolley */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 560 155"
                     fill="none"
-                    className="pointer-events-none hidden lg:block absolute left-1/2 -top-[33%] -z-10 w-[78%] -translate-x-1/2 h-auto"
+                    className="pointer-events-none hidden lg:block absolute left-1/2 -top-[27%] -z-10 w-[78%] -translate-x-1/2 h-auto"
                     style={{ transform: "translateZ(-180px)" }}
                   >
-                    {/* Twin taut wire hoist ropes stopping cleanly at the underside of the boom trolley */}
-                    <line x1="252" y1="0" x2="252" y2="87" stroke="#062035" strokeWidth="2.4" />
-                    <line x1="262" y1="0" x2="262" y2="87" stroke="#0e476e" strokeWidth="1.8" />
-                    <line x1="298" y1="0" x2="298" y2="87" stroke="#0e476e" strokeWidth="1.8" />
-                    <line x1="308" y1="0" x2="308" y2="87" stroke="#062035" strokeWidth="2.4" />
-
-                    {/* Sheave pulley blocks */}
-                    <rect x="244" y="83" width="26" height="11" rx="2.5" fill="#062035" />
-                    <rect x="290" y="83" width="26" height="11" rx="2.5" fill="#062035" />
-
-                    {/* Industrial spreader bar */}
-                    <rect x="190" y="94" width="180" height="13" rx="3" fill="#062035" />
-                    <rect x="200" y="97.5" width="32" height="6" rx="1.5" fill="#f0b44c" />
-                    <rect x="244" y="97.5" width="30" height="6" rx="1.5" fill="#89c2e6" />
-                    <rect x="286" y="97.5" width="30" height="6" rx="1.5" fill="#89c2e6" />
-                    <rect x="328" y="97.5" width="32" height="6" rx="1.5" fill="#f0b44c" />
-
-                    {/* Angled steel bridle sling cables ending cleanly behind the top edge of the bezels */}
-                    <line x1="202" y1="107" x2="112" y2="155" stroke="#062035" strokeWidth="2.4" />
-                    <line x1="358" y1="107" x2="448" y2="155" stroke="#062035" strokeWidth="2.4" />
-                    <line x1="252" y1="107" x2="232" y2="155" stroke="#0e476e" strokeWidth="1.8" />
-                    <line x1="308" y1="107" x2="328" y2="155" stroke="#0e476e" strokeWidth="1.8" />
+                    <line x1="254" y1="28" x2="254" y2="88" stroke="#0e476e" strokeWidth="2.4" strokeLinecap="round" />
+                    <line x1="306" y1="28" x2="306" y2="88" stroke="#0e476e" strokeWidth="2.4" strokeLinecap="round" />
+                    <rect x="198" y="88" width="164" height="10" rx="3.5" fill="#062035" />
+                    <rect x="214" y="91" width="28" height="4" rx="2" fill="#89c2e6" />
+                    <rect x="318" y="91" width="28" height="4" rx="2" fill="#89c2e6" />
+                    <line x1="208" y1="98" x2="112" y2="155" stroke="#0e476e" strokeWidth="2.2" />
+                    <line x1="352" y1="98" x2="448" y2="155" stroke="#0e476e" strokeWidth="2.2" />
                   </svg>
 
                   {/* Jonbrix (Left angled back) */}
@@ -301,11 +296,10 @@ export default function ProjectsClient() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(f.id)}
-                    className={`relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] sm:text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                      isSelected
-                        ? "text-white"
-                        : "text-[#062035]/65 hover:text-[#062035]"
-                    }`}
+                    className={`relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] sm:text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${isSelected
+                      ? "text-white"
+                      : "text-[#062035]/65 hover:text-[#062035]"
+                      }`}
                   >
                     {isSelected && (
                       <motion.span
@@ -320,11 +314,10 @@ export default function ProjectsClient() {
                     )}
                     <span className="relative z-10">{f.label}</span>
                     <span
-                      className={`relative z-10 inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10.5px] font-extrabold leading-none ${
-                        isSelected
-                          ? "bg-[#89c2e6] text-[#062035]"
-                          : "bg-[#eaf1f7] text-[#062035]/70"
-                      }`}
+                      className={`relative z-10 inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10.5px] font-extrabold leading-none ${isSelected
+                        ? "bg-[#89c2e6] text-[#062035]"
+                        : "bg-[#eaf1f7] text-[#062035]/70"
+                        }`}
                     >
                       {f.count}
                     </span>
