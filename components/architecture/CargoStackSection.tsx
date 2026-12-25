@@ -6,13 +6,10 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useScroll,
-  useSpring,
-  useTransform,
 } from "framer-motion";
 import { GitCommitHorizontal, Package, Plus } from "lucide-react";
 
-type CargoId = "backend" | "data" | "frontend" | "devops" | "ides";
+type CargoId = "backend" | "data" | "frontend" | "devops" | "ides" | "familiarity";
 
 interface CargoTool {
   name: string;
@@ -42,6 +39,7 @@ const CARGO_TABS: { id: CargoId; label: string }[] = [
   { id: "frontend", label: "Frontend" },
   { id: "devops", label: "DevOps & Tools" },
   { id: "ides", label: "IDEs" },
+  { id: "familiarity", label: "Familiarity" },
 ];
 
 const CONTAINERS: Record<CargoId, CargoContainer> = {
@@ -78,14 +76,6 @@ const CONTAINERS: Record<CargoId, CargoContainer> = {
       {
         name: "JUnit 5 & Mockito",
         iconUrl: `${DEVICON_BASE}/junit/junit-original.svg`,
-      },
-      {
-        name: ".NET Core Web API",
-        iconUrl: `${DEVICON_BASE}/dotnetcore/dotnetcore-original.svg`,
-      },
-      {
-        name: "C#",
-        iconUrl: `${DEVICON_BASE}/csharp/csharp-original.svg`,
       },
     ],
   },
@@ -211,6 +201,37 @@ const CONTAINERS: Record<CargoId, CargoContainer> = {
       },
     ],
   },
+  familiarity: {
+    id: "familiarity",
+    code: "JRMU 000006",
+    label: "Familiarity",
+    row: "bottom",
+    isDark: true,
+    bgClass: "bg-[#155a8a]",
+    textClass: "text-white",
+    railClass: "bg-[#0e4063] border-[#267ab3]",
+    castingClass: "bg-[#092b45] border-[#4ca4db]/55",
+    mutedClass: "text-[#c4e6fa]/85",
+    stripeColor: "rgba(255, 255, 255, 0.085)",
+    tools: [
+      {
+        name: "C#",
+        iconUrl: `${DEVICON_BASE}/csharp/csharp-original.svg`,
+      },
+      {
+        name: ".NET Core Web API",
+        iconUrl: `${DEVICON_BASE}/dotnetcore/dotnetcore-original.svg`,
+      },
+      {
+        name: "Go (Golang)",
+        iconUrl: `${DEVICON_BASE}/go/go-original.svg`,
+      },
+      {
+        name: "Python",
+        iconUrl: `${DEVICON_BASE}/python/python-original.svg`,
+      },
+    ],
+  },
 };
 
 function ParcelIcon({ tool }: { tool: CargoTool }) {
@@ -293,7 +314,7 @@ function CargoParcelBox({
 }
 
 const TOP_ROW: CargoId[] = ["backend", "data", "frontend"];
-const BOTTOM_ROW: CargoId[] = ["devops", "ides"];
+const BOTTOM_ROW: CargoId[] = ["devops", "ides", "familiarity"];
 
 function ContainerBlock({
   item,
@@ -541,24 +562,11 @@ export default function CargoStackSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.12 });
 
-  // Delayed smooth GPU-only right-to-left docking glide: holds right until user scrolls nicely into #stack!
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 78%", "center 46%"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 26,
-    mass: 0.65,
-    restDelta: 0.0005,
-  });
-  const shipDockX = useTransform(smoothProgress, [0.12, 0.98], [300, 28]);
-
   return (
     <section
       ref={sectionRef}
       id="stack"
-      className="relative z-10 overflow-hidden scroll-mt-24 w-full bg-gradient-to-b from-[#c9e1f2] via-[#eef6fc] to-[#d9eaf6] -mt-12 pt-20 pb-8 sm:-mt-14 sm:pt-24 sm:pb-10"
+      className="relative z-10 overflow-hidden scroll-mt-24 w-full bg-gradient-to-b from-[#c9e1f2] via-[#eef6fc] to-[#d9eaf6] pt-14 pb-8 sm:pt-20 sm:pb-10"
     >
       {/* Subtle Nautical Chart / Architectural Blueprint Grid (pure CSS, zero lag) */}
       <div
@@ -653,57 +661,22 @@ export default function CargoStackSection() {
         </motion.svg>
       </div>
 
-      {/* Realistic Animated Seagulls gliding calmly across the harbor sky (paused off-screen!) */}
-      {isInView && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute inset-x-0 top-12 h-40 overflow-hidden z-0"
-        >
-          {/* Lead gull gliding slowly right-to-left toward the harbor */}
-          <motion.div
-            initial={{ x: "94vw", y: 26 }}
-            animate={{ x: "-8vw", y: [26, 12, 30, 16, 26] }}
-            transition={{
-              x: { duration: 26, repeat: Infinity, ease: "linear" },
-              y: { duration: 6.5, repeat: Infinity, ease: "easeInOut" },
-            }}
-            className="absolute left-0 top-0 opacity-75"
-          >
-            <FlyingSeagull className="w-12 h-auto" wingDuration={1.9} flip />
-          </motion.div>
-
-          {/* Higher distant gull */}
-          <motion.div
-            initial={{ x: "72vw", y: 6 }}
-            animate={{ x: "-10vw", y: [6, 16, 4, 14, 6] }}
-            transition={{
-              x: { duration: 34, repeat: Infinity, ease: "linear" },
-              y: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
-            }}
-            className="absolute left-0 top-0 opacity-55"
-          >
-            <FlyingSeagull className="w-8 h-auto" wingDuration={2.3} flip />
-          </motion.div>
-
-          {/* Smaller gull drifting softly left-to-right */}
-          <motion.div
-            initial={{ x: "14vw", y: 54 }}
-            animate={{ x: "106vw", y: [54, 42, 58, 46, 54] }}
-            transition={{
-              x: { duration: 30, delay: 1, repeat: Infinity, ease: "linear" },
-              y: { duration: 5.8, repeat: Infinity, ease: "easeInOut" },
-            }}
-            className="absolute left-0 top-0 opacity-60"
-          >
-            <FlyingSeagull className="w-9 h-auto" wingDuration={2.1} />
-          </motion.div>
-        </div>
-      )}
-
-      {/* Subtle Misty Harbor Pier & Port Gantry Crane Silhouette (LEFT Side — docking target!) */}
+      {/* Calm static distant seagull accent (lightweight — zero flapping loops) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute left-0 bottom-[62px] z-0 w-[260px] xl:w-[320px] select-none opacity-[0.44]"
+        className="pointer-events-none hidden md:block absolute inset-x-0 top-10 h-32 overflow-hidden z-0"
+      >
+        <div className="absolute right-[18%] top-8 opacity-45">
+          <svg viewBox="0 0 64 26" fill="none" className="w-10 h-auto">
+            <path d="M4 18 Q18 4, 32 16 Q46 4, 60 18" stroke="#4c7a9c" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Harbor Pier & Port Gantry Crane Silhouette (LEFT Side — visible & anchored in water) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute left-0 bottom-[62px] z-[5] w-[260px] xl:w-[320px] select-none opacity-[0.68]"
       >
         <svg viewBox="0 0 320 260" fill="none" className="w-full h-auto -scale-x-100">
           {/* Tall Port Gantry Crane */}
@@ -803,17 +776,17 @@ export default function CargoStackSection() {
           </div>
         </div>
 
-        {/* Cargo Ship Wrapper — glides smoothly RIGHT -> LEFT on scroll into the left harbor; 100% stationary on tab switch */}
-        <motion.div style={{ x: shipDockX }} className="relative will-change-transform">
+        {/* Cargo Ship Wrapper — container stack is dead-center under heading & tabs */}
+        <div className="relative mx-auto max-w-[960px]">
           {/* Tiny realistic perched seagull standing calmly on top of the cargo container */}
           <div className="hidden lg:block absolute -top-[27px] right-[140px] z-20">
             <PerchedSeagull />
           </div>
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-end gap-0">
-            {/* Stationary Miniature White Ship Bridge (RIGHT side so ship faces LEFT toward the harbor!) */}
+          <div className="relative mt-5 flex flex-col lg:flex-row lg:items-end gap-0">
+            {/* Stationary Miniature White Ship Bridge anchored OUTSIDE right edge so containers stay dead-center */}
             <div
               aria-hidden="true"
-              className="hidden lg:flex lg:order-2 shrink-0 flex-col items-center justify-end pl-3"
+              className="hidden lg:flex lg:absolute lg:left-full lg:bottom-0 shrink-0 flex-col items-center justify-end pl-3"
             >
               <svg viewBox="0 0 96 116" fill="none" className="w-[88px] h-auto">
                 <line
@@ -878,7 +851,7 @@ export default function CargoStackSection() {
               })}
             </div>
 
-            {/* Bottom Row: DevOps & Tools | IDEs */}
+            {/* Bottom Row: DevOps & Tools | IDEs | Familiarity */}
             <div
               style={{ flexGrow: activeRow === "bottom" ? 2.55 : 1 }}
               className="flex flex-col md:flex-row gap-2 min-h-0 md:basis-0 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -886,9 +859,9 @@ export default function CargoStackSection() {
               {BOTTOM_ROW.map((id) => {
                 const isExpanded = active === id;
                 const flexGrow = isExpanded
-                  ? 2.8
+                  ? 3.9
                   : activeRow === "bottom"
-                    ? 1
+                    ? 0.85
                     : 1;
                 return (
                   <ContainerBlock
@@ -905,8 +878,8 @@ export default function CargoStackSection() {
           </div>
         </div>
 
-          {/* Stationary Sculpted Cargo Ship Hull Base — sits 100% FLUSH under containers & bridge! */}
-          <div className="relative -mt-[1px] flex items-end">
+          {/* Stationary Sculpted Cargo Ship Hull Base — extends symmetrically past centered containers */}
+          <div className="relative -mt-[1px] flex items-end lg:w-[calc(100%+100px)]">
             {/* Sculpted Left Bow Prow extending cleanly forward past the containers (so antenna stands in open sky!) */}
             <div className="relative hidden sm:block shrink-0 w-[86px] md:w-[96px] sm:-ml-[64px] md:-ml-[74px] -mr-[1px] select-none">
               <svg
@@ -1011,7 +984,7 @@ export default function CargoStackSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Layered Calm Ocean Waves hugging the ship hull & flowing seamlessly into #principles (#062035) */}
@@ -1040,7 +1013,7 @@ export default function CargoStackSection() {
         </svg>
       </div>
 
-      {/* Foreground translucent wave + deep navy crest lapping against bottom of the hull */}
+      {/* Foreground translucent wave + soft white crest blending seamlessly into SolidPrinciplesSection */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none"
@@ -1050,16 +1023,16 @@ export default function CargoStackSection() {
           preserveAspectRatio="none"
           className="block h-[58px] sm:h-[68px] w-full"
         >
-          {/* Subtle water foam highlight right along the ship waterline */}
+          {/* Soft light-blue ocean surface band */}
           <path
             d="M0 24 C220 8, 440 34, 700 18 C960 2, 1220 30, 1440 16 V100 H0 Z"
-            fill="#bae6fd"
-            fillOpacity="0.28"
+            fill="#9fd6f4"
+            fillOpacity="0.92"
           />
-          {/* Deep navy foreground sea meeting #principles seamlessly */}
+          {/* Clean white wave transition into SOLID section */}
           <path
-            d="M0 36 C260 18, 520 48, 800 32 C1080 16, 1280 42, 1440 28 V100 H0 Z"
-            fill="#062035"
+            d="M0 54 C280 42, 580 72, 920 56 C1180 44, 1340 60, 1440 50 V100 H0 Z"
+            fill="#ffffff"
           />
         </svg>
       </div>

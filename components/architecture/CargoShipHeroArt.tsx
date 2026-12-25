@@ -1,13 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useInView,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { motion } from "framer-motion";
 
 interface ContainerSpec {
   label: string;
@@ -17,100 +10,111 @@ interface ContainerSpec {
   frontBottom: string;
   roof: string;
   side: string;
+  textColor?: string;
 }
 
 const CONTAINERS: ContainerSpec[] = [
-  // Bottom row (Core Backend, Data & Infra)
+  // Bottom row (Core Backend, Data & Infra — matched to What's in the cargo. palette)
   {
     label: "Java",
     col: 0,
     row: 0,
-    frontTop: "#1a689e",
-    frontBottom: "#10456b",
-    roof: "#3b98d1",
-    side: "#0b314e",
+    frontTop: "#0a2d4a",
+    frontBottom: "#061d30",
+    roof: "#1a5682",
+    side: "#041422",
+    textColor: "#f0f9ff",
   },
   {
     label: "Spring Boot",
     col: 1,
     row: 0,
-    frontTop: "#1e74ad",
-    frontBottom: "#134e78",
-    roof: "#4aa6db",
-    side: "#0d3857",
+    frontTop: "#115482",
+    frontBottom: "#0c3c5e",
+    roof: "#2b7cb3",
+    side: "#082942",
+    textColor: "#f0f9ff",
   },
   {
     label: "PostgreSQL",
     col: 2,
     row: 0,
-    frontTop: "#186294",
-    frontBottom: "#0f4063",
-    roof: "#3891c7",
-    side: "#0a2d47",
+    frontTop: "#89c9ee",
+    frontBottom: "#67b0dc",
+    roof: "#b7e1f7",
+    side: "#4a8fb8",
+    textColor: "#062035",
   },
   {
     label: "JWT · RBAC",
     col: 3,
     row: 0,
-    frontTop: "#1d70a6",
-    frontBottom: "#124a73",
-    roof: "#45a0d6",
-    side: "#0c3554",
+    frontTop: "#0e4a73",
+    frontBottom: "#093352",
+    roof: "#2773a6",
+    side: "#062238",
+    textColor: "#f0f9ff",
   },
   {
     label: "Docker",
     col: 4,
     row: 0,
-    frontTop: "#1b699e",
-    frontBottom: "#104469",
-    roof: "#3f9ad1",
-    side: "#0b304c",
+    frontTop: "#dce6ef",
+    frontBottom: "#c3d2df",
+    roof: "#f0f5fa",
+    side: "#9db1c2",
+    textColor: "#062035",
   },
-  // Top row (Frontend, Security & Tooling)
+  // Top row (Frontend, Security & Tooling — matched to What's in the cargo. palette)
   {
     label: "React",
     col: 0,
     row: 1,
-    frontTop: "#2787c4",
-    frontBottom: "#185d8d",
-    roof: "#66baf0",
-    side: "#11446b",
+    frontTop: "#0e4a73",
+    frontBottom: "#093352",
+    roof: "#2a76a8",
+    side: "#062238",
+    textColor: "#f0f9ff",
   },
   {
     label: "TypeScript",
     col: 1,
     row: 1,
-    frontTop: "#2d91cf",
-    frontBottom: "#1b6699",
-    roof: "#74c4f2",
-    side: "#134b75",
+    frontTop: "#7ec2ea",
+    frontBottom: "#5ca6d4",
+    roof: "#a9daf5",
+    side: "#4284ad",
+    textColor: "#062035",
   },
   {
     label: "Tailwind CSS",
     col: 2,
     row: 1,
-    frontTop: "#2483bd",
-    frontBottom: "#165985",
-    roof: "#5fb4e8",
-    side: "#104063",
+    frontTop: "#aad7f4",
+    frontBottom: "#89c0e6",
+    roof: "#cde8f9",
+    side: "#689ec2",
+    textColor: "#062035",
   },
   {
     label: "Spring Sec.",
     col: 3,
     row: 1,
-    frontTop: "#2b8cc9",
-    frontBottom: "#1a6294",
-    roof: "#6ec0f0",
-    side: "#12486e",
+    frontTop: "#08243b",
+    frontBottom: "#051726",
+    roof: "#174b73",
+    side: "#03101b",
+    textColor: "#f0f9ff",
   },
   {
     label: "Git",
     col: 4,
     row: 1,
-    frontTop: "#227eb8",
-    frontBottom: "#155580",
-    roof: "#58afe3",
-    side: "#0f3d5e",
+    frontTop: "#d6e1eb",
+    frontBottom: "#b9cad9",
+    roof: "#ebf1f7",
+    side: "#96aac0",
+    textColor: "#062035",
   },
 ];
 
@@ -191,7 +195,7 @@ function LevelContainer({ c }: { c: ContainerSpec }) {
         y={y + h / 2 + 0.5}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#f0f9ff"
+        fill={c.textColor ?? "#f0f9ff"}
         fontSize={c.label.length > 11 ? "9" : "10.3"}
         fontWeight="700"
         letterSpacing="0.01em"
@@ -205,38 +209,14 @@ function LevelContainer({ c }: { c: ContainerSpec }) {
 // 57 steel chain links dropping from y=240 deep into the white 2nd section (#blueprints)
 const CHAIN_LINKS = Array.from({ length: 12 }, (_, i) => i);
 
-export default function CargoShipHeroArt({
-  scrollProgress,
-}: {
-  scrollProgress: MotionValue<number>;
-}) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(wrapRef, { amount: 0.05 });
-
-  // Gentle calm spring so the ship glides slowly right (never too fast, never vanishes!)
-  const smoothProgress = useSpring(scrollProgress, {
-    stiffness: 75,
-    damping: 26,
-    mass: 0.55,
-    restDelta: 0.0005,
-  });
-
-  // Subtle calm anchor reel on scroll (stays cleanly inside the Hero!)
-  const anchorLiftY = useTransform(smoothProgress, [0, 0.65], [0, -60]);
-
-  // Measured, slow rightward glide — "sakto lang", never shoots off or leaves an empty wave!
-  const shipSailX = useTransform(smoothProgress, [0.08, 1], [0, 190]);
-
+export default function CargoShipHeroArt() {
   return (
-    <div
-      ref={wrapRef}
-      className="relative w-full max-w-[720px] lg:ml-auto lg:translate-x-10 select-none"
-    >
+    <div className="relative w-full max-w-[900px] translate-y-10 sm:translate-y-12 lg:ml-auto lg:translate-x-10 lg:translate-y-12 lg:scale-[1.2] lg:origin-bottom-right select-none">
       <svg
         viewBox="0 0 700 340"
         fill="none"
         role="img"
-        aria-label="Sleek level cargo ship facing right with anchor reaching the next section that lifts and sails away on scroll"
+        aria-label="Sleek level cargo ship carrying core backend stack and architecture principles"
         className="relative z-10 h-auto w-full overflow-visible"
       >
         <defs>
@@ -258,33 +238,10 @@ export default function CargoShipHeroArt({
             <stop offset="100%" stopColor="#69add9" />
           </linearGradient>
           <linearGradient id="anchorMetal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#38bdf8" />
-            <stop offset="45%" stopColor="#0e476e" />
+            <stop offset="0%" stopColor="#14507a" />
+            <stop offset="50%" stopColor="#09304d" />
             <stop offset="100%" stopColor="#062035" />
           </linearGradient>
-          <linearGradient id="shipWaveGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0e4b78" stopOpacity="0.88" />
-            <stop offset="55%" stopColor="#072742" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#062035" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="crestGlow" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
-            <stop offset="18%" stopColor="#38bdf8" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#bae6fd" stopOpacity="0.9" />
-            <stop offset="82%" stopColor="#38bdf8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Horizontal fade gradient + mask so wave edges dissolve smoothly */}
-          <linearGradient id="waveSideFadeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#000000" />
-            <stop offset="16%" stopColor="#ffffff" />
-            <stop offset="84%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#000000" />
-          </linearGradient>
-          <mask id="waveEdgeFade" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="340">
-            <rect x="0" y="0" width="700" height="340" fill="url(#waveSideFadeGrad)" />
-          </mask>
 
           {/* Clip chain cleanly at the bow hawsepipe so links reel inside the ship when lifting */}
           <clipPath id="hawsepipeClip">
@@ -292,66 +249,16 @@ export default function CargoShipHeroArt({
           </clipPath>
         </defs>
 
-        {/* 1) Distant back ocean swell behind the ship hull (softly faded on both ends) */}
-        <g mask="url(#waveEdgeFade)">
-          <motion.path
-            animate={isInView ? { x: [-14, 14, -14] } : { x: 0 }}
-            transition={
-              isInView
-                ? { duration: 7.5, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-            d="M-30 278 C80 264, 200 286, 350 274 C500 262, 620 284, 730 272"
-            stroke="url(#crestGlow)"
-            strokeOpacity="0.4"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </g>
-
-        {/* 2) Cargo Ship facing RIGHT (Bridge on LEFT, Bow + Anchor facing RIGHT) */}
-        <motion.g style={{ x: shipSailX }}>
-          {/* Idle ocean bobbing */}
+        {/* 2) Cargo Ship facing RIGHT — gently bobbing in place inside the ocean */}
+        <g>
           <motion.g
-            animate={
-              isInView
-                ? { y: [0, -3.5, 0, 2, 0], rotate: [-0.4, 0.48, -0.3, 0.3, -0.4] }
-                : { y: 0, rotate: 0 }
-            }
-            transition={
-              isInView
-                ? { duration: 5.8, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-            style={{ transformOrigin: "340px 250px" }}
+            animate={{ y: [0, -4, 0, 2.5, 0], rotate: [-0.35, 0.45, -0.25, 0.25, -0.35] }}
+            transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "340px 270px" }}
+            className="will-change-transform"
           >
-            {/* Exhaust Funnel + Radar Mast + Gentle Steam */}
+            {/* Exhaust Funnel + Radar Mast */}
             <g>
-              {isInView &&
-                [0, 1].map((s) => (
-                  <motion.circle
-                    key={s}
-                    cx={112 + s * 6}
-                    cy={106}
-                    r={3.5 + s * 1.5}
-                    fill="#bae6fd"
-                    initial={{ y: 0, x: 0, opacity: 0, scale: 0.55 }}
-                    animate={{
-                      y: [-2, -24 - s * 8],
-                      x: [0, -16 - s * 8],
-                      opacity: [0, 0.22, 0],
-                      scale: [0.55, 1.6],
-                    }}
-                    transition={{
-                      duration: 3.4 + s * 0.9,
-                      delay: s * 1.5,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                  />
-                ))}
-
               <polygon
                 points="102,114 122,114 126,154 98,154"
                 fill="#0e476e"
@@ -377,8 +284,8 @@ export default function CargoShipHeroArt({
                 y1="96"
                 x2="92"
                 y2="62"
-                stroke="#bae6fd"
-                strokeWidth="1.6"
+                stroke="#0b3b5c"
+                strokeWidth="1.9"
                 strokeLinecap="round"
               />
               <line
@@ -386,22 +293,11 @@ export default function CargoShipHeroArt({
                 y1="76"
                 x2="104"
                 y2="76"
-                stroke="#bae6fd"
-                strokeWidth="1.3"
+                stroke="#0b3b5c"
+                strokeWidth="1.5"
                 strokeLinecap="round"
               />
-              <motion.circle
-                cx="92"
-                cy="60"
-                r="2.6"
-                fill="#7dd3fc"
-                animate={isInView ? { opacity: [0.35, 1, 0.35] } : { opacity: 0.7 }}
-                transition={
-                  isInView
-                    ? { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
-                    : { duration: 0.2 }
-                }
-              />
+              <circle cx="92" cy="60" r="2.8" fill="#2d8ec7" />
             </g>
 
             {/* Multi-Tier Bridge Superstructure */}
@@ -494,12 +390,11 @@ export default function CargoShipHeroArt({
               y1="210"
               x2="612"
               y2="174"
-              stroke="#bae6fd"
-              strokeOpacity="0.72"
-              strokeWidth="1.5"
+              stroke="#0b3b5c"
+              strokeWidth="1.7"
               strokeLinecap="round"
             />
-            <circle cx="612" cy="172" r="2.2" fill="#7dd3fc" />
+            <circle cx="612" cy="172" r="2.4" fill="#2d8ec7" />
 
             {/* 10 Crisp Level Shipping Containers */}
             {CONTAINERS.map((c) => (
@@ -544,25 +439,19 @@ export default function CargoShipHeroArt({
               strokeWidth="1.1"
             />
 
-            {/* Classic crimson cargo waterline stripe */}
-            <path
-              d="M52 276 H616"
-              stroke="#e11d48"
-              strokeOpacity="0.62"
-              strokeWidth="2.4"
-            />
+            {/* Clean ocean-blue waterline stripe */}
             <path
               d="M56 280 H613"
               stroke="#38bdf8"
-              strokeOpacity="0.45"
-              strokeWidth="1.2"
+              strokeOpacity="0.5"
+              strokeWidth="1.4"
             />
 
             {/* 3 Inset Core Architecture Foundation Plates with Corner Rivets */}
             {[
               { x: 96, w: 138, label: "SOLID Principles" },
               { x: 256, w: 138, label: "Design Patterns" },
-              { x: 416, w: 142, label: "Clean Architecture" },
+              { x: 416, w: 142, label: "Layered Architecture" },
             ].map((p) => (
               <g key={p.label}>
                 <rect
@@ -644,9 +533,9 @@ export default function CargoShipHeroArt({
               strokeWidth="1.2"
             />
 
-            {/* Short Anchor Chain + Heavy Steel Anchor staying strictly inside the Hero ocean */}
+            {/* Anchor Chain + Heavy Steel Anchor standing out cleanly on light ocean water */}
             <g clipPath="url(#hawsepipeClip)">
-              <motion.g style={{ y: anchorLiftY }}>
+              <g>
                 {CHAIN_LINKS.map((idx) => (
                   <ellipse
                     key={idx}
@@ -655,100 +544,73 @@ export default function CargoShipHeroArt({
                     rx={idx % 2 === 0 ? 2.5 : 1.5}
                     ry="3.8"
                     fill="none"
-                    stroke="#9fd4f4"
-                    strokeWidth="1.6"
+                    stroke="#0b3b5c"
+                    strokeWidth="1.7"
                   />
                 ))}
 
-                {/* Heavy Steel Anchor resting cleanly inside the Hero navy water */}
-                <g transform="translate(0, 72)">
+                {/* Heavy Steel Anchor connected straight to the last chain link (solid crisp strokes) */}
+                <g transform="translate(0, 61)">
                   <circle
                     cx="608"
                     cy="260"
                     r="4.2"
                     fill="none"
-                    stroke="#7ec2ea"
-                    strokeWidth="2.2"
+                    stroke="#0b3b5c"
+                    strokeWidth="2.4"
                   />
+                  {/* Horizontal crossbar (stock) */}
                   <line
                     x1="595"
                     y1="268"
                     x2="621"
                     y2="268"
-                    stroke="url(#anchorMetal)"
-                    strokeWidth="3.4"
+                    stroke="#062035"
+                    strokeWidth="3.6"
                     strokeLinecap="round"
                   />
+                  {/* Vertical shank */}
                   <line
                     x1="608"
                     y1="264"
                     x2="608"
                     y2="294"
-                    stroke="url(#anchorMetal)"
-                    strokeWidth="3.6"
+                    stroke="#062035"
+                    strokeWidth="3.8"
                     strokeLinecap="round"
                   />
+                  {/* Curved flukes arm */}
                   <path
                     d="M589 283 C592 299, 608 303, 608 294 C608 303, 624 299, 627 283"
                     fill="none"
-                    stroke="url(#anchorMetal)"
-                    strokeWidth="3.5"
+                    stroke="#0b3b5c"
+                    strokeWidth="3.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  <polygon points="586,284 590,275 595,283" fill="#0e476e" />
-                  <polygon points="630,284 626,275 621,283" fill="#0e476e" />
-                  <circle cx="608" cy="296" r="1.6" fill="#7dd3fc" />
+                  <polygon points="586,284 590,275 595,283" fill="#062035" />
+                  <polygon points="630,284 626,275 621,283" fill="#062035" />
+                  <circle cx="608" cy="296" r="1.6" fill="#89c2e6" />
                 </g>
-              </motion.g>
+              </g>
             </g>
           </motion.g>
-        </motion.g>
+        </g>
 
-        {/* 3) Integrated Foreground Ocean Waves with smooth left/right edge fade */}
-        <g mask="url(#waveEdgeFade)">
-          <motion.g
-            animate={isInView ? { x: [14, -14, 14] } : { x: 0 }}
-            transition={
-              isInView
-                ? { duration: 6, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-          >
-            <path
-              d="M-40 282 C70 270, 160 294, 260 281 C360 268, 460 294, 560 280 C630 270, 685 288, 740 278 V342 H-40 Z"
-              fill="url(#shipWaveGrad)"
-            />
-            <path
-              d="M-40 282 C70 270, 160 294, 260 281 C360 268, 460 294, 560 280 C630 270, 685 288, 740 278"
-              stroke="url(#crestGlow)"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </motion.g>
+        {/* Soft foreground waterline swell cradling the bottom edge of the hull */}
+        <motion.path
+          d="M28 290 Q175 280, 340 290 Q505 298, 650 286 V340 H28 Z"
+          fill="#a3d5f2"
+          fillOpacity="0.48"
+          animate={{ x: [-10, 10, -10] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+        />
 
-          <motion.g
-            animate={isInView ? { x: [-12, 12, -12] } : { x: 0 }}
-            transition={
-              isInView
-                ? { duration: 4.8, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-          >
-            <path
-              d="M-10 302 C120 292, 240 310, 360 298 C480 286, 595 308, 710 296"
-              stroke="url(#crestGlow)"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              fill="none"
-            />
-            {/* Bow spray splashes near the right-facing bow */}
-            <circle cx="628" cy="276" r="2" fill="#e0f2fe" opacity="0.65" />
-            <circle cx="640" cy="269" r="1.4" fill="#bae6fd" opacity="0.5" />
-            <circle cx="618" cy="284" r="1.6" fill="#7dd3fc" opacity="0.55" />
-          </motion.g>
+        {/* 3) Clean crisp white horizontal wake reflection bars matching daylight reference */}
+        <g aria-hidden="true">
+          <line x1="114" y1="306" x2="294" y2="306" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="342" y1="306" x2="438" y2="306" stroke="#ffffff" strokeOpacity="0.82" strokeWidth="3" strokeLinecap="round" />
+          <line x1="204" y1="319" x2="368" y2="319" stroke="#ffffff" strokeOpacity="0.72" strokeWidth="2.8" strokeLinecap="round" />
         </g>
       </svg>
     </div>

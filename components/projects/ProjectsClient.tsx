@@ -59,11 +59,7 @@ export default function ProjectsClient() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Copy Column */}
             <div className="lg:col-span-5 lg:pb-12">
-              <span className="inline-flex items-center rounded-full border border-[#0e476e]/15 bg-white/80 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0e476e] backdrop-blur-sm">
-                Shipped to Port
-              </span>
-
-              <h1 className="mt-5 text-[2.65rem] sm:text-[3.55rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#062035]">
+              <h1 className="text-[2.65rem] sm:text-[3.55rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#062035]">
                 Projects I&apos;ve{" "}
                 <span className="relative inline-block text-[#0e476e]">
                   <span>built.</span>

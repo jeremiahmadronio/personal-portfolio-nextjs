@@ -184,11 +184,7 @@ export default function AboutClient() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Editorial Intro Copy */}
             <div className="lg:col-span-7">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#b7dff7]">
-                About
-              </p>
-
-              <h1 className="mt-4 text-[2.7rem] sm:text-[3.6rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-white">
+              <h1 className="text-[2.7rem] sm:text-[3.6rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-white">
                 I&apos;m Jeremiah.
               </h1>
 
