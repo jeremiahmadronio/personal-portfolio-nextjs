@@ -1,17 +1,23 @@
 import HeroSection from "@/components/home/HeroSection";
 import ServicesSection from "@/components/home/ServicesSection";
-import ProjectsSection from "@/components/home/ProjectsSection";
+import MyLatestWorkShowcase from "@/components/home/MyLatestWorkShowcase";
 import TechWaveMarquee from "@/components/home/TechWaveMarquee";
-import ContactSection from "@/components/home/ContactSection";
+import HighlightsCarousel from "@/components/home/HighlightsCarousel";
+import StatsSplitSection from "@/components/home/StatsSplitSection";
+import FeaturedProjectsSlider from "@/components/home/FeaturedProjectsSlider";
+import CleanContactCard from "@/components/home/CleanContactCard";
 
 export default function Home() {
   return (
     <main className="w-full">
       <HeroSection />
       <ServicesSection />
-      <ProjectsSection />
+      <MyLatestWorkShowcase />
       <TechWaveMarquee />
-      <ContactSection />
+      <HighlightsCarousel />
+      <StatsSplitSection />
+      <FeaturedProjectsSlider />
+      <CleanContactCard />
     </main>
   );
 }

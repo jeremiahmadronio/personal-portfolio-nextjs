@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import MarqueeFishCanvas from "@/components/home/MarqueeFishCanvas";
 
 interface TechItem {
   name: string;
@@ -291,17 +289,6 @@ function TechIcon({ name }: { name: string }) {
   }
 }
 
-// Lightweight rising ocean bubbles (reduced to 7 for crisp, low-overhead animation)
-const OCEAN_BUBBLES = [
-  { left: "9%", bottom: "20%", size: 7, dur: 4.4, delay: 0.2 },
-  { left: "22%", bottom: "28%", size: 5.5, dur: 4.0, delay: 1.1 },
-  { left: "36%", bottom: "24%", size: 8, dur: 4.6, delay: 0.5 },
-  { left: "51%", bottom: "30%", size: 6, dur: 4.2, delay: 1.6 },
-  { left: "67%", bottom: "22%", size: 8.5, dur: 4.8, delay: 0.7 },
-  { left: "81%", bottom: "30%", size: 5.5, dur: 4.1, delay: 1.3 },
-  { left: "93%", bottom: "20%", size: 7, dur: 4.5, delay: 0.4 },
-];
-
 // Slightly steeper, dynamic X-crossing ribbons in compact 1440 x 210 coordinate space
 const FRONT_P0 = { x: -160, y: 174 };
 const FRONT_P1 = { x: 420, y: 106 };
@@ -319,7 +306,6 @@ const BACK_LUT = buildArcLengthLUT(BACK_P0, BACK_P1, BACK_P2, BACK_P3, 600);
 
 export default function TechWaveMarquee() {
   const stageRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(stageRef, { amount: 0.2 });
   const frontItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const backItemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -504,45 +490,6 @@ export default function TechWaveMarquee() {
             </div>
           ))}
         </div>
-
-        {/* Layer 5: Luminous Rising Ocean Bubbles (only animated while in view) */}
-        {isInView && (
-          <div
-            className="pointer-events-none absolute inset-0 z-[35] overflow-hidden"
-            aria-hidden="true"
-          >
-            {OCEAN_BUBBLES.map((b, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: 0, x: 0, opacity: 0, scale: 0.6 }}
-                animate={{
-                  y: [0, -78, -135],
-                  x: [0, i % 2 === 0 ? 7 : -7, i % 2 === 0 ? -4 : 4],
-                  opacity: [0, 0.85, 0.55, 0],
-                  scale: [0.65, 1.05, 0.85],
-                }}
-                transition={{
-                  duration: b.dur,
-                  delay: b.delay,
-                  repeat: Infinity,
-                  ease: "easeOut",
-                }}
-                style={{
-                  left: b.left,
-                  bottom: b.bottom,
-                  width: b.size,
-                  height: b.size,
-                  background:
-                    "radial-gradient(circle at 32% 30%, rgba(255,255,255,0.95) 0%, rgba(186,230,253,0.45) 45%, rgba(56,189,248,0.18) 100%)",
-                }}
-                className="absolute rounded-full border border-sky-300/75 shadow-[0_0_6px_rgba(125,211,252,0.55)]"
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Layer 6: Realistic 12-segment IK Canvas School of 6 Fish + live bubbles */}
-        <MarqueeFishCanvas />
       </div>
     </section>
   );

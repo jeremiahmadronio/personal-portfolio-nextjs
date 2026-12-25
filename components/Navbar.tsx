@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import NavFish from "@/components/NavFish";
+import NavCrab from "@/components/NavCrab";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/" },
@@ -29,11 +29,19 @@ function getActiveId(pathname: string): NavId {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const active = getActiveId(pathname);
+  const routeActive = getActiveId(pathname);
 
+  const [clickedActive, setClickedActive] = useState<NavId | null>(null);
   const [hovered, setHovered] = useState<NavId | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Sync optimistic tab once navigation settles
+  useEffect(() => {
+    setClickedActive(null);
+  }, [pathname]);
+
+  const active = clickedActive ?? routeActive;
 
   const navRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -102,6 +110,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={item.href}
+                    onClick={() => setClickedActive(item.id)}
                     onMouseEnter={() => setHovered(item.id)}
                     className={`relative z-10 block rounded-full px-4 py-1.5 text-[14px] font-semibold transition-colors whitespace-nowrap ${
                       isActive || isHovered
@@ -127,7 +136,7 @@ export default function Navbar() {
             })}
           </ul>
 
-          <NavFish
+          <NavCrab
             navRef={navRef}
             itemRefs={itemRefs}
             targetIndex={fishTargetIndex}

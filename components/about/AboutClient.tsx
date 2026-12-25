@@ -707,7 +707,7 @@ export default function AboutClient() {
       {/* 4. Tech Gallery (Clean White #ffffff blueprint band matching the rest of /about) */}
       <section
         id="gallery"
-        className="relative w-full overflow-hidden bg-white pt-18 pb-28 sm:pt-22 sm:pb-32"
+        className="relative w-full overflow-hidden bg-white pt-18 pb-16 sm:pt-22 sm:pb-20"
       >
         {/* Subtle blueprint square grid matching the other sections */}
         <div
@@ -851,23 +851,6 @@ export default function AboutClient() {
               <ArrowRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
-        </div>
-
-        {/* Single Clean Wave into persistent FooterSection (#062035) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-px leading-none"
-        >
-          <svg
-            viewBox="0 0 1440 72"
-            preserveAspectRatio="none"
-            className="block h-[42px] sm:h-[58px] w-full"
-          >
-            <path
-              d="M0 36 C340 6, 720 66, 1080 34 C1260 18, 1380 38, 1440 30 V72 H0 Z"
-              fill="#062035"
-            />
-          </svg>
         </div>
       </section>
 
