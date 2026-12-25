@@ -987,51 +987,24 @@ export default function CargoStackSection() {
         </div>
       </div>
 
-      {/* Layered Calm Ocean Waves hugging the ship hull & flowing seamlessly into #principles (#062035) */}
-      {/* Back water crest (behind the hull) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 130"
-          preserveAspectRatio="none"
-          className="block h-[108px] sm:h-[126px] w-full"
-        >
-          {/* Back misty swell lapping behind the ship hull */}
-          <path
-            d="M0 32 C200 10, 400 48, 620 26 C840 6, 1060 44, 1280 22 C1360 14, 1410 22, 1440 18 V130 H0 Z"
-            fill="#9fd1ee"
-            fillOpacity="0.48"
-          />
-          {/* Mid ocean wave */}
-          <path
-            d="M0 54 C240 34, 460 70, 720 48 C980 26, 1200 66, 1440 42 V130 H0 Z"
-            fill="#286c96"
-            fillOpacity="0.30"
-          />
-        </svg>
-      </div>
-
-      {/* Foreground translucent wave + soft white crest blending seamlessly into SolidPrinciplesSection */}
+      {/* Clean 2-layer ocean wave blending seamlessly into SolidPrinciplesSection */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none"
       >
         <svg
-          viewBox="0 0 1440 100"
+          viewBox="0 0 1440 84"
           preserveAspectRatio="none"
-          className="block h-[58px] sm:h-[68px] w-full"
+          className="block h-[50px] sm:h-[60px] w-full"
         >
-          {/* Soft light-blue ocean surface band */}
+          {/* Wave 1: Soft sky-blue sea */}
           <path
-            d="M0 24 C220 8, 440 34, 700 18 C960 2, 1220 30, 1440 16 V100 H0 Z"
-            fill="#9fd6f4"
-            fillOpacity="0.92"
+            d="M0 20 C260 6, 520 34, 820 16 C1100 0, 1300 26, 1440 14 V84 H0 Z"
+            fill="#a4d7f4"
           />
-          {/* Clean white wave transition into SOLID section */}
+          {/* Wave 2: Clean white transition */}
           <path
-            d="M0 54 C280 42, 580 72, 920 56 C1180 44, 1340 60, 1440 50 V100 H0 Z"
+            d="M0 46 C300 34, 620 64, 960 48 C1200 38, 1350 52, 1440 44 V84 H0 Z"
             fill="#ffffff"
           />
         </svg>

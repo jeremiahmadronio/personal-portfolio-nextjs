@@ -24,7 +24,7 @@ export default function LoadLineSection() {
     <section
       ref={sectionRef}
       id="principles"
-      className="relative overflow-hidden scroll-mt-24 w-full bg-gradient-to-b from-[#95cbf0] via-[#8fc6ec] to-[#87c1e9] pt-14 pb-16 sm:pt-18 sm:pb-20 text-[#062035]"
+      className="relative overflow-hidden scroll-mt-24 w-full bg-gradient-to-b from-[#95cbf0] via-[#8fc6ec] to-[#87c1e9] pt-10 pb-12 sm:pt-12 sm:pb-16 text-[#062035]"
     >
       {/* Ultra-subtle nautical chart grid matching screenshot */}
       <div
@@ -102,33 +102,6 @@ export default function LoadLineSection() {
             />
           </motion.svg>
 
-          {/* 4 Tiny Calm Fish Silhouettes */}
-          {[
-            { top: "52%", startX: "-6vw", endX: "106vw", dur: 30, delay: 0, h: "h-3", flip: false },
-            { top: "46%", startX: "106vw", endX: "-8vw", dur: 36, delay: 3, h: "h-2.5", flip: true },
-            { top: "66%", startX: "-8vw", endX: "108vw", dur: 34, delay: 1.5, h: "h-2.5", flip: false },
-            { top: "60%", startX: "106vw", endX: "-8vw", dur: 38, delay: 5, h: "h-2", flip: true },
-          ].map((f, i) => (
-            <motion.svg
-              key={i}
-              viewBox="0 0 48 22"
-              fill="none"
-              initial={{ x: f.startX, y: 0 }}
-              animate={{ x: f.endX, y: [0, -5, 4, 0] }}
-              transition={{
-                x: { duration: f.dur, delay: f.delay, repeat: Infinity, ease: "linear" },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-              }}
-              className={`absolute left-0 ${f.h} w-auto opacity-[0.16] ${
-                f.flip ? "-scale-x-100" : ""
-              }`}
-              style={{ top: f.top }}
-            >
-              <path d="M12 11 L2 4 L6 11 L2 18 Z" fill="#062035" />
-              <path d="M11 11 C19 3, 36 3, 46 11 C36 19, 19 19, 11 11 Z" fill="#062035" />
-            </motion.svg>
-          ))}
-
           {/* Rising Bubbles along left & right edges */}
           {[
             { left: "5%", bottom: "14%", size: 7, dur: 10, delay: 0 },
@@ -183,7 +156,7 @@ export default function LoadLineSection() {
         </motion.div>
 
         {/* Left Animated Plimsoll Load Line Mark + Right 2 Clean Standards */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left: Plimsoll Mark with crisp SVG draw-in + subtle waterline tide pulse */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="relative">

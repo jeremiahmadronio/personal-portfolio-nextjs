@@ -174,8 +174,14 @@ export default function WatertightHullSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10">
-        {/* Top Editorial Header Row */}
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        {/* Top Editorial Header Row with one-time scroll reveal */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12"
+        >
           <div className="lg:col-span-7">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#12669e]">
               Layered Architecture (N-Tier)
@@ -191,7 +197,7 @@ export default function WatertightHullSection() {
             Each project is split into clear layers, from handling HTTP requests
             down to database queries, keeping code easy to read, test, and scale.
           </p>
-        </div>
+        </motion.div>
 
         {/* Light Blueprint Cutaway Ship + Client Pier */}
         <div className="mt-6 flex flex-col items-stretch lg:flex-row lg:items-end">
@@ -532,7 +538,15 @@ export default function WatertightHullSection() {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#e3edf5] pt-6 sm:grid-cols-2 sm:gap-10">
+          <div className="relative mt-6 grid grid-cols-1 gap-6 pt-6 sm:grid-cols-2 sm:gap-10">
+            <motion.span
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-0 h-px origin-left bg-[#e3edf5]"
+            />
             <div>
               <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#062035]/50">
                 What it does

@@ -9,7 +9,7 @@ export interface DetailGlanceRow {
 interface DetailHeroLayoutProps {
   backHref: string;
   backLabel: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   statValue?: string;
@@ -21,6 +21,7 @@ interface DetailHeroLayoutProps {
   leftFooter?: React.ReactNode;
   tabsSlot?: React.ReactNode;
   glanceVariant?: "light" | "ocean";
+  showSkyWave?: boolean;
 }
 
 export default function DetailHeroLayout({
@@ -38,18 +39,39 @@ export default function DetailHeroLayout({
   leftFooter,
   tabsSlot,
   glanceVariant = "light",
+  showSkyWave = false,
 }: DetailHeroLayoutProps) {
   const isOcean = glanceVariant === "ocean";
   return (
-    <section className="relative isolate w-full pt-28 pb-10 sm:pt-36 sm:pb-14">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 65% at 15% 0%, rgba(183, 223, 247, 0.35) 0%, rgba(255, 255, 255, 0) 70%)",
-        }}
-      />
+    <section
+      className={`relative isolate w-full pt-28 sm:pt-32 ${
+        showSkyWave ? "bg-[#e5ebf1] pb-4 sm:pb-6" : "pb-10 sm:pb-14"
+      }`}
+    >
+      {showSkyWave ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(14,71,110,0.042) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,71,110,0.042) 1px, transparent 1px)",
+            backgroundSize: "52px 52px",
+            maskImage:
+              "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+          }}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 65% at 15% 0%, rgba(183, 223, 247, 0.35) 0%, rgba(255, 255, 255, 0) 70%)",
+          }}
+        />
+      )}
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10">
         <Link
@@ -63,10 +85,16 @@ export default function DetailHeroLayout({
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Heading + Key Highlight Tile */}
           <div className="lg:col-span-7">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0e6ca8]">
-              {eyebrow}
-            </p>
-            <h1 className="mt-2.5 text-[2.4rem] sm:text-[3.25rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#062035]">
+            {eyebrow && (
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0e6ca8]">
+                {eyebrow}
+              </p>
+            )}
+            <h1
+              className={`${
+                eyebrow ? "mt-2.5" : ""
+              } text-[2.4rem] sm:text-[3.25rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#062035]`}
+            >
               {title}
             </h1>
             <p className="mt-4 max-w-xl text-[15.5px] sm:text-[16.5px] leading-[1.68] text-[#062035]/72">
@@ -146,6 +174,20 @@ export default function DetailHeroLayout({
 
         {tabsSlot && <div className="mt-10">{tabsSlot}</div>}
       </div>
+
+      {showSkyWave && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 84"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-[-1px] -z-10 h-[76px] w-full sm:h-[96px]"
+        >
+          <path
+            d="M0 32 C340 58, 720 6, 1100 38 C1280 52, 1380 28, 1440 30 V84 H0 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      )}
     </section>
   );
 }

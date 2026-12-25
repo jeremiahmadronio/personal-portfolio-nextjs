@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Check, Layers } from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { PROJECTS, PROJECT_TYPES, type ProjectType } from "@/lib/projects";
 import PortHarborBackdrop from "@/components/projects/PortHarborBackdrop";
-import DeepWaterAmbient from "@/components/projects/DeepWaterAmbient";
 
 export default function ProjectsClient() {
   const [filter, setFilter] = useState<ProjectType>("Management System");
@@ -251,42 +250,47 @@ export default function ProjectsClient() {
           </div>
         </div>
 
-        {/* Single Clean Harbor Waterline Wave into Deep Ocean Water (#062035) */}
+        {/* Single Clean Harbor Waterline Wave into Crisp White Projects Section */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -bottom-px z-10 leading-none"
         >
           <svg
-            viewBox="0 0 1440 72"
+            viewBox="0 0 1440 52"
             preserveAspectRatio="none"
-            className="block h-[42px] sm:h-[58px] w-full"
+            className="block h-[32px] sm:h-[44px] w-full"
           >
             <path
-              d="M0 44 C360 18, 740 66, 1100 38 C1280 24, 1380 42, 1440 34 V72 H0 Z"
-              fill="#062035"
+              d="M0 30 C360 12, 740 46, 1100 24 C1280 14, 1380 28, 1440 22 V52 H0 Z"
+              fill="#ffffff"
             />
           </svg>
         </div>
       </section>
 
-      {/* 2. Deep Ocean Water with Living Underwater Ambient & Harmonized Ocean Cards */}
+      {/* 2. Clean Blueprint Grid + Split Horizontal Ocean Project Cards */}
       <section
         id="work"
-        className="relative scroll-mt-24 w-full overflow-hidden pt-12 pb-24 sm:pt-16 sm:pb-28"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 65% 38% at 50% 10%, rgba(36, 122, 180, 0.28) 0%, rgba(6, 32, 53, 0) 70%), radial-gradient(ellipse 60% 42% at 15% 65%, rgba(16, 82, 126, 0.34) 0%, rgba(6, 32, 53, 0) 72%), radial-gradient(ellipse 55% 40% at 88% 78%, rgba(20, 96, 145, 0.32) 0%, rgba(6, 32, 53, 0) 70%), linear-gradient(180deg, #062035 0%, #082d4a 52%, #062035 100%)",
-        }}
+        className="relative scroll-mt-24 w-full overflow-hidden bg-white pt-10 pb-24 sm:pt-14 sm:pb-28"
       >
-        <DeepWaterAmbient />
+        {/* Subtle 52px blueprint grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(14,71,110,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,71,110,0.04) 1px, transparent 1px)",
+            backgroundSize: "52px 52px",
+          }}
+        />
 
-        <div className="relative z-10 mx-auto max-w-[1180px] px-6 sm:px-10">
-          {/* Clean Category Tab Bar */}
-          <div className="pb-10">
+        <div className="relative z-10 mx-auto max-w-[1120px] px-6 sm:px-10">
+          {/* Unified Clean Category Tab Bar matching Architecture */}
+          <div className="flex justify-center pb-9">
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#d6e2ed] bg-white p-1.5 shadow-[0_6px_18px_rgba(6,32,53,0.05)]"
             >
               {filters.map((f) => {
                 const isSelected = f.id === filter;
@@ -297,10 +301,10 @@ export default function ProjectsClient() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(f.id)}
-                    className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] sm:text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       isSelected
-                        ? "border-white text-[#062035]"
-                        : "border-white/15 bg-white/[0.06] text-white/82 hover:border-white/30 hover:text-white"
+                        ? "text-white"
+                        : "text-[#062035]/65 hover:text-[#062035]"
                     }`}
                   >
                     {isSelected && (
@@ -311,7 +315,7 @@ export default function ProjectsClient() {
                           stiffness: 420,
                           damping: 34,
                         }}
-                        className="absolute inset-0 rounded-full bg-white"
+                        className="absolute inset-0 rounded-full bg-[#062035]"
                       />
                     )}
                     <span className="relative z-10">{f.label}</span>
@@ -319,7 +323,7 @@ export default function ProjectsClient() {
                       className={`relative z-10 inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10.5px] font-extrabold leading-none ${
                         isSelected
                           ? "bg-[#89c2e6] text-[#062035]"
-                          : "bg-white/15 text-white/85"
+                          : "bg-[#eaf1f7] text-[#062035]/70"
                       }`}
                     >
                       {f.count}
@@ -330,63 +334,41 @@ export default function ProjectsClient() {
             </div>
           </div>
 
-          {/* Clean Compact 1-Card-Per-Row Horizontal Manifest List (Alternating Ocean Palette) */}
-          <div className="flex flex-col gap-5 sm:gap-6">
+          {/* Crisp Split Horizontal Project Cards */}
+          <div className="flex flex-col gap-6 sm:gap-7">
             <AnimatePresence mode="popLayout">
               {visibleProjects.length > 0 ? (
                 visibleProjects.map((project, idx) => {
                   const themes = [
                     {
-                      bg: "bg-gradient-to-br from-[#ffffff] to-[#f1f6fb] ring-1 ring-white/90 hover:ring-[#89c2e6]",
+                      leftBg: "bg-[#0d4d77]",
+                      rightBg: "bg-[#062035]",
+                      badge: "bg-[#89c2e6] text-[#062035]",
+                      year: "text-white/75",
+                      title: "text-white hover:text-[#b7e2fa]",
+                      sub: "text-white/76",
+                      tag: "bg-white/10 text-white/90 border-white/15",
+                      btn: "bg-white text-[#062035] hover:bg-[#dceefb]",
+                    },
+                    {
+                      leftBg: "bg-[#bfe4f9]",
+                      rightBg: "bg-[#89c2e6]",
+                      badge: "bg-[#062035] text-white",
+                      year: "text-[#062035]/75",
                       title: "text-[#062035] hover:text-[#0e476e]",
-                      sub: "text-[#062035]/72",
-                      num: "text-[#0e6ca8]",
-                      dot: "bg-[#062035]/20",
-                      type: "text-[#062035]/68",
-                      year: "bg-[#e8f2fa] text-[#0e476e]",
-                      divider: "border-[#062035]/10",
-                      tag: "border-[#d4e1ee] bg-white text-[#062035]/85",
-                      extra: "border-[#d4e1ee] bg-[#e8f2fa] text-[#0e476e]",
-                      btn: "bg-[#062035] text-white shadow-[0_8px_20px_rgba(6,32,53,0.18)] hover:bg-[#0e476e]",
-                    },
-                    {
-                      bg: "bg-gradient-to-br from-[#bfe3f8] to-[#8ec9ee] ring-1 ring-white/75 hover:ring-white",
-                      title: "text-[#062035] hover:text-[#0a3c61]",
-                      sub: "text-[#062035]/80",
-                      num: "text-[#0a3c61]",
-                      dot: "bg-[#062035]/25",
-                      type: "text-[#062035]/78",
-                      year: "bg-white/55 text-[#062035]",
-                      divider: "border-[#062035]/12",
-                      tag: "border-white/55 bg-white/55 text-[#062035]",
-                      extra: "border-white/55 bg-white/70 text-[#0a3c61]",
-                      btn: "bg-[#062035] text-white shadow-[0_8px_20px_rgba(6,32,53,0.2)] hover:bg-[#0e476e]",
-                    },
-                    {
-                      bg: "bg-gradient-to-br from-[#eaf2f8] to-[#d4e2ee] ring-1 ring-white/80 hover:ring-[#89c2e6]",
-                      title: "text-[#062035] hover:text-[#0e476e]",
-                      sub: "text-[#062035]/74",
-                      num: "text-[#0e476e]",
-                      dot: "bg-[#062035]/22",
-                      type: "text-[#062035]/70",
-                      year: "bg-white/85 text-[#0e476e]",
-                      divider: "border-[#062035]/10",
-                      tag: "border-[#062035]/10 bg-white/85 text-[#062035]",
-                      extra: "border-[#062035]/10 bg-white/95 text-[#0e476e]",
-                      btn: "bg-[#062035] text-white shadow-[0_8px_20px_rgba(6,32,53,0.18)] hover:bg-[#0e476e]",
-                    },
-                    {
-                      bg: "bg-gradient-to-br from-[#d5f0f8] to-[#a9dded] ring-1 ring-white/75 hover:ring-white",
-                      title: "text-[#062035] hover:text-[#0a3c61]",
                       sub: "text-[#062035]/78",
-                      num: "text-[#0e5c78]",
-                      dot: "bg-[#062035]/22",
-                      type: "text-[#062035]/76",
-                      year: "bg-white/60 text-[#062035]",
-                      divider: "border-[#062035]/12",
-                      tag: "border-white/60 bg-white/60 text-[#062035]",
-                      extra: "border-white/60 bg-white/75 text-[#0e5c78]",
-                      btn: "bg-[#062035] text-white shadow-[0_8px_20px_rgba(6,32,53,0.2)] hover:bg-[#0e476e]",
+                      tag: "bg-white/45 text-[#062035] border-white/60",
+                      btn: "bg-[#062035] text-white hover:bg-[#0e476e]",
+                    },
+                    {
+                      leftBg: "bg-[#89c2e6]",
+                      rightBg: "bg-[#0e476e]",
+                      badge: "bg-[#c5e5f8] text-[#062035]",
+                      year: "text-white/75",
+                      title: "text-white hover:text-[#c5e5f8]",
+                      sub: "text-white/78",
+                      tag: "bg-white/12 text-white/92 border-white/18",
+                      btn: "bg-white text-[#062035] hover:bg-[#dceefb]",
                     },
                   ];
                   const t = themes[idx % themes.length];
@@ -395,50 +377,47 @@ export default function ProjectsClient() {
                     <motion.article
                       key={project.slug}
                       layout
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className={`group relative grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[1.75rem] p-5 sm:p-6 md:grid-cols-12 md:gap-8 shadow-[0_22px_50px_rgba(2,12,24,0.4)] transition-all duration-300 hover:-translate-y-1 ${t.bg}`}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                      className="group grid grid-cols-1 overflow-hidden rounded-[2rem] shadow-[0_18px_44px_rgba(6,32,53,0.10)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-12"
                     >
-                      {/* Left Floating Transparent Device Mockup */}
+                      {/* Left Mockup Panel */}
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="relative block aspect-[16/9.5] w-full overflow-hidden md:col-span-5"
+                        className={`relative block aspect-[16/10] w-full overflow-hidden p-5 sm:p-8 md:col-span-5 md:aspect-auto md:min-h-[270px] ${t.leftBg}`}
                       >
                         <Image
                           src={project.mockup}
                           alt={`${project.title} mockup`}
                           fill
-                          sizes="(max-width: 768px) 92vw, 440px"
-                          className="object-contain p-1 transition-transform duration-300 group-hover:scale-[1.04]"
+                          sizes="(max-width: 768px) 92vw, 460px"
+                          className="object-contain p-2 sm:p-3 scale-[1.12] transition-transform duration-300 group-hover:scale-[1.16]"
                           style={{
                             filter:
-                              "drop-shadow(0 16px 24px rgba(3, 18, 32, 0.32))",
+                              "drop-shadow(0 16px 26px rgba(3, 18, 32, 0.26))",
                           }}
                         />
                       </Link>
 
-                      {/* Right Clean Aligned Details */}
-                      <div className="flex flex-col md:col-span-7">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5 text-[12px] font-extrabold">
-                            <span className={`tracking-[0.14em] ${t.num}`}>
-                              0{idx + 1}
-                            </span>
-                            <span className={`h-1 w-1 rounded-full ${t.dot}`} />
-                            <span className={`text-[11.5px] font-bold ${t.type}`}>
-                              {project.projectType}
-                            </span>
-                          </div>
+                      {/* Right Content Panel */}
+                      <div
+                        className={`flex flex-col justify-center p-7 sm:p-10 md:col-span-7 ${t.rightBg}`}
+                      >
+                        <div className="flex flex-wrap items-center gap-3">
                           <span
-                            className={`rounded-full px-3 py-1 text-[11px] font-bold ${t.year}`}
+                            className={`rounded-full px-3.5 py-1 text-[11.5px] font-extrabold ${t.badge}`}
                           >
+                            {project.projectType}
+                          </span>
+                          <span className={`text-[12.5px] font-bold ${t.year}`}>
                             {project.year}
                           </span>
                         </div>
 
-                        <h3 className="mt-3 text-[1.4rem] sm:text-[1.68rem] font-extrabold leading-[1.15] tracking-[-0.03em]">
+                        <h3 className="mt-4 text-[1.6rem] sm:text-[1.95rem] font-extrabold leading-[1.12] tracking-[-0.03em]">
                           <Link
                             href={`/projects/${project.slug}`}
                             className={`transition-colors ${t.title}`}
@@ -448,39 +427,31 @@ export default function ProjectsClient() {
                         </h3>
 
                         <p
-                          className={`mt-2 line-clamp-2 max-w-xl text-[14px] leading-[1.62] ${t.sub}`}
+                          className={`mt-2.5 max-w-lg text-[14.5px] leading-[1.62] ${t.sub}`}
                         >
                           {project.tagline}
                         </p>
 
-                        {/* Bottom Bar: Stack Pills + Signature Pill CTA */}
-                        <div
-                          className={`mt-5 flex flex-wrap items-center justify-between gap-4 border-t pt-4 ${t.divider}`}
-                        >
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {project.stack.slice(0, 4).map((tech) => (
-                              <span
-                                key={tech.name}
-                                className={`rounded-full border px-3 py-1 text-[11.5px] font-semibold ${t.tag}`}
-                              >
-                                {tech.name}
-                              </span>
-                            ))}
-                            {project.stack.length > 4 && (
-                              <span
-                                className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${t.extra}`}
-                              >
-                                +{project.stack.length - 4}
-                              </span>
-                            )}
-                          </div>
+                        {/* Stack Pills */}
+                        <div className="mt-5 flex flex-wrap items-center gap-2">
+                          {project.stack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech.name}
+                              className={`rounded-full border px-3 py-1 text-[11.5px] font-semibold ${t.tag}`}
+                            >
+                              {tech.name}
+                            </span>
+                          ))}
+                        </div>
 
+                        {/* CTA Button */}
+                        <div className="mt-6">
                           <Link
                             href={`/projects/${project.slug}`}
-                            className={`group/btn inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-bold transition-colors ${t.btn}`}
+                            className={`group/btn inline-flex items-center gap-2 rounded-full px-5.5 py-2.5 text-[13.5px] font-extrabold transition-colors ${t.btn}`}
                           >
-                            <span>View project</span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                            <span>View Details</span>
+                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
                           </Link>
                         </div>
                       </div>
@@ -493,27 +464,15 @@ export default function ProjectsClient() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="col-span-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-[#c7d8e8] bg-[#f5f9fd] px-6 py-16 text-center"
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="col-span-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-[#c7d8e8] bg-[#f7fbfe] px-6 py-16 text-center"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e3f0fb] text-[#0e476e]">
-                    <Layers className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 text-[1.15rem] font-extrabold tracking-[-0.02em] text-[#062035]">
-                    No {filter} projects yet
+                  <h3 className="text-[1.25rem] font-extrabold tracking-[-0.02em] text-[#062035]">
+                    Coming soon
                   </h3>
-                  <p className="mt-1.5 max-w-sm text-[14px] leading-[1.6] text-[#062035]/65">
-                    Projects in this category will appear here once they are
-                    ready to display.
+                  <p className="mt-1.5 text-[13.5px] text-[#062035]/58">
+                    {filter}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setFilter("Management System")}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#062035] px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#0e476e] cursor-pointer"
-                  >
-                    <span>View Management Systems</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
                 </motion.div>
               )}
             </AnimatePresence>

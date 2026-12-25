@@ -597,16 +597,7 @@ export default function CargoShipHeroArt() {
           </motion.g>
         </g>
 
-        {/* Soft foreground waterline swell cradling the bottom edge of the hull */}
-        <motion.path
-          d="M28 290 Q175 280, 340 290 Q505 298, 650 286 V340 H28 Z"
-          fill="#a3d5f2"
-          fillOpacity="0.48"
-          animate={{ x: [-10, 10, -10] }}
-          transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-        />
-
-        {/* 3) Clean crisp white horizontal wake reflection bars matching daylight reference */}
+        {/* Clean crisp white horizontal wake reflection bars matching daylight reference */}
         <g aria-hidden="true">
           <line x1="114" y1="306" x2="294" y2="306" stroke="#ffffff" strokeOpacity="0.88" strokeWidth="3.2" strokeLinecap="round" />
           <line x1="342" y1="306" x2="438" y2="306" stroke="#ffffff" strokeOpacity="0.82" strokeWidth="3" strokeLinecap="round" />

@@ -136,11 +136,14 @@ export default function ArchitectureClient() {
                     preserveAspectRatio="none"
                     className="pointer-events-none absolute -bottom-2 left-0 h-[12px] w-full"
                   >
-                    <path
+                    <motion.path
                       d="M4 11 Q120 1, 236 10"
                       stroke="#5ba9d8"
                       strokeWidth="4.5"
                       strokeLinecap="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </svg>
                 </span>

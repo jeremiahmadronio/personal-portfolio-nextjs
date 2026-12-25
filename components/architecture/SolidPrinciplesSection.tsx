@@ -219,8 +219,14 @@ export default function SolidPrinciplesSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1080px] px-6 sm:px-10">
-        {/* Heading */}
-        <div className="text-center">
+        {/* Heading with one-time scroll reveal */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center"
+        >
           <h2 className="text-[2rem] sm:text-[2.65rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#062035]">
             SOLID principles,{" "}
             <span className="text-[#12669e]">one per box.</span>
@@ -229,7 +235,7 @@ export default function SolidPrinciplesSection() {
             Five rules that keep my backend code easy to change. Pick a box to
             open it.
           </p>
-        </div>
+        </motion.div>
 
         {/* Gantry Crane + 5 Realistic Steel Cargo Boxes + Miniature Hull */}
         <div className="relative mx-auto mt-8 max-w-[940px]">
@@ -237,7 +243,13 @@ export default function SolidPrinciplesSection() {
           <div aria-hidden="true" className="relative hidden md:block">
             <div className="absolute -left-5 top-0 h-[310px] w-[10px] rounded-t-sm bg-[#9ccbe8]" />
             <div className="absolute -right-5 top-0 h-[310px] w-[10px] rounded-t-sm bg-[#9ccbe8]" />
-            <div className="relative -mx-7 h-[12px] rounded-full bg-[#062035] shadow-[0_6px_14px_rgba(6,32,53,0.14)]" />
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative -mx-7 h-[12px] origin-center rounded-full bg-[#062035] shadow-[0_6px_14px_rgba(6,32,53,0.14)]"
+            />
 
             {/* Sliding Trolley + Hoist Hook gliding smoothly over active box */}
             <div className="relative h-[54px] w-full">
