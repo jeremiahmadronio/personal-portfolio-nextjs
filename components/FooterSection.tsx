@@ -24,8 +24,8 @@ const PAGE_LINKS = [
 
 const CONNECT_LINKS = [
   { label: "jeremiahmadronio2003@gmail.com", href: "mailto:jeremiahmadronio2003@gmail.com", external: false },
-  { label: "GitHub", href: "https://github.com", external: true },
-  { label: "LinkedIn", href: "https://linkedin.com", external: true },
+  { label: "GitHub", href: "https://github.com/jeremiahmadronio", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jeremiah-madronio/", external: true },
   { label: "Free consultation", href: "/contact", external: false },
 ];
 
@@ -138,7 +138,7 @@ export default function FooterSection() {
                 <Mail className="h-[17px] w-[17px]" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/jeremiahmadronio"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -147,7 +147,7 @@ export default function FooterSection() {
                 <GithubIcon />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/jeremiah-madronio/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
