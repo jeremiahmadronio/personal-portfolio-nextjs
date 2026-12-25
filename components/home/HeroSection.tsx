@@ -29,106 +29,84 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative isolate flex min-h-[68vh] sm:min-h-[72vh] w-full flex-col items-center justify-center overflow-hidden rounded-b-[2.25rem] sm:rounded-b-[2.75rem] bg-[#062035] px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 text-white"
+      className="relative isolate flex min-h-[70vh] sm:min-h-[76vh] w-full flex-col items-center justify-center overflow-hidden bg-[#e3f3fc] px-5 pt-28 pb-24 sm:px-8 sm:pt-32 sm:pb-28 text-[#062035]"
     >
-      {/* Underwater sunlit surface bloom */}
+      {/* Bright Ocean Daylight Sky Wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 74% 46% at 50% -10%, rgba(56, 189, 248, 0.34) 0%, rgba(14, 116, 174, 0.18) 38%, rgba(6, 32, 53, 0) 76%)",
+            "linear-gradient(180deg, #e8f6fe 0%, #dff2fc 62%, #d4ecfa 100%)",
         }}
       />
 
-      {/* Primary volumetric underwater god-rays (feathered CSS conic-gradient, zero hard edges) */}
+      {/* Subtle 52px Blueprint Grid matching About, Architecture & Projects */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mix-blend-screen"
-        style={{
-          backgroundImage: `conic-gradient(
-            from 0deg at 49% -20%,
-            transparent 0deg,
-            transparent 124deg,
-            rgba(56, 189, 248, 0.14) 132deg,
-            transparent 139deg,
-            rgba(125, 211, 252, 0.22) 149deg,
-            transparent 156deg,
-            rgba(186, 230, 253, 0.26) 166deg,
-            transparent 173deg,
-            rgba(186, 230, 253, 0.28) 180deg,
-            transparent 187deg,
-            rgba(125, 211, 252, 0.24) 196deg,
-            transparent 203deg,
-            rgba(56, 189, 248, 0.18) 213deg,
-            transparent 221deg,
-            rgba(56, 189, 248, 0.12) 229deg,
-            transparent 238deg,
-            transparent 360deg
-          )`,
-          maskImage:
-            "radial-gradient(ellipse 88% 92% at 50% 0%, black 0%, rgba(0,0,0,0.68) 46%, transparent 90%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 88% 92% at 50% 0%, black 0%, rgba(0,0,0,0.68) 46%, transparent 90%)",
-        }}
-      />
-
-      {/* Secondary fine refracted light shafts with subtle slow shimmer (paused off-screen) */}
-      <motion.div
-        aria-hidden="true"
-        animate={isInView ? { opacity: [0.55, 0.9, 0.55] } : { opacity: 0.7 }}
-        transition={
-          isInView
-            ? { duration: 8.5, repeat: Infinity, ease: "easeInOut" }
-            : { duration: 0.2 }
-        }
-        className="pointer-events-none absolute inset-0 mix-blend-screen"
-        style={{
-          backgroundImage: `conic-gradient(
-            from 0deg at 53% -15%,
-            transparent 0deg,
-            transparent 132deg,
-            rgba(186, 230, 253, 0.16) 137deg,
-            transparent 141deg,
-            rgba(125, 211, 252, 0.18) 153deg,
-            transparent 158deg,
-            rgba(224, 242, 254, 0.2) 171deg,
-            transparent 175deg,
-            rgba(186, 230, 253, 0.19) 189deg,
-            transparent 194deg,
-            rgba(125, 211, 252, 0.16) 208deg,
-            transparent 214deg,
-            rgba(56, 189, 248, 0.12) 224deg,
-            transparent 230deg,
-            transparent 360deg
-          )`,
-          maskImage:
-            "radial-gradient(ellipse 80% 82% at 52% 0%, black 0%, rgba(0,0,0,0.5) 45%, transparent 85%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 82% at 52% 0%, black 0%, rgba(0,0,0,0.5) 45%, transparent 85%)",
-        }}
-      />
-
-      {/* Clean subtle dot texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+            "linear-gradient(to right, rgba(14,71,110,0.042) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,71,110,0.042) 1px, transparent 1px)",
+          backgroundSize: "52px 52px",
         }}
       />
 
+      {/* Soft static coastal clouds */}
+      <svg
+        viewBox="0 0 180 62"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[3%] top-[14%] hidden w-[170px] opacity-90 sm:block"
+      >
+        <path
+          d="M36 52 H148 C164 52, 174 42, 172 30 C170 20, 160 14, 149 16 C144 6, 130 2, 118 8 C108 1, 92 2, 82 10 C68 6, 52 14, 48 26 C34 25, 22 33, 22 42 C22 48, 28 52, 36 52 Z"
+          fill="#ffffff"
+        />
+      </svg>
+      <svg
+        viewBox="0 0 180 62"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] top-[12%] hidden w-[155px] opacity-85 sm:block"
+      >
+        <path
+          d="M36 52 H148 C164 52, 174 42, 172 30 C170 20, 160 14, 149 16 C144 6, 130 2, 118 8 C108 1, 92 2, 82 10 C68 6, 52 14, 48 26 C34 25, 22 33, 22 42 C22 48, 28 52, 36 52 Z"
+          fill="#ffffff"
+        />
+      </svg>
+
+      {/* Two subtle distant seagull silhouettes on the right */}
+      <svg
+        viewBox="0 0 88 32"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[13%] top-[27%] hidden w-[74px] opacity-55 md:block"
+      >
+        <path
+          d="M6 15 Q16 5, 26 14 Q36 5, 46 15"
+          stroke="#4c7a9c"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M52 24 Q60 17, 68 23 Q76 17, 84 24"
+          stroke="#4c7a9c"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Main Centered Hero Copy */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        {/* Eyebrow pill badge (clean, no dot) */}
+        {/* Eyebrow pill badge */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-7 inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-5 py-1.5"
+          className="mb-6 inline-flex items-center rounded-full border border-[#d6e7f4] bg-white px-5 py-1.5 shadow-[0_6px_16px_rgba(6,32,53,0.05)]"
         >
-          <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90">
+          <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#062035]">
             Software Engineer
           </span>
         </motion.div>
@@ -138,7 +116,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full text-[2.1rem] sm:text-[3.25rem] lg:text-[4.15rem] font-extrabold leading-[1.16] tracking-[-0.02em] text-white"
+          className="w-full text-[2.15rem] sm:text-[3.3rem] lg:text-[4.2rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#062035]"
         >
           {/* Line 1 */}
           <span className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
@@ -152,13 +130,13 @@ export default function HeroSection() {
                 stiffness: 260,
                 damping: 22,
               }}
-              className="relative inline-flex h-12 w-12 sm:h-[4rem] sm:w-[4rem] shrink-0 items-center justify-center overflow-hidden rounded-full border-[2.5px] border-[#89c2e6] bg-[#e5ebf1]"
+              className="relative inline-flex h-12 w-12 sm:h-[4.1rem] sm:w-[4.1rem] shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-white bg-[#e5ebf1] shadow-[0_8px_22px_rgba(6,32,53,0.14)]"
             >
               <Image
                 src={AVATAR_SRC}
                 alt="Jeremiah"
                 fill
-                sizes="(max-width: 640px) 48px, 64px"
+                sizes="(max-width: 640px) 48px, 66px"
                 className="object-cover object-top"
                 priority
               />
@@ -169,8 +147,7 @@ export default function HeroSection() {
           {/* Line 2 — "I build" stays locked in place while rotating phrases expand cleanly to the right */}
           <span className="mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1">
             <span className="shrink-0">I build</span>
-            <span className="relative inline-grid h-[1.18em] items-center overflow-hidden text-left text-[#89c2e6]">
-              {/* Invisible sizers lock exact width to the widest phrase so "I build" never shifts */}
+            <span className="relative inline-grid h-[1.18em] items-center overflow-hidden text-left text-[#185178]">
               {ROTATING_WORDS.map((word) => (
                 <span
                   key={word}
@@ -209,8 +186,8 @@ export default function HeroSection() {
               >
                 <motion.path
                   d="M4 13C72 3 198 2 276 11"
-                  stroke="#89c2e6"
-                  strokeWidth="5"
+                  stroke="#5da9d6"
+                  strokeWidth="5.5"
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
@@ -231,12 +208,12 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-xl text-balance text-[15px] sm:text-[16.5px] leading-[1.6] text-white/75"
+          className="mt-6 max-w-xl text-balance text-[15px] sm:text-[16.5px] leading-[1.6] text-[#3b5d76]"
         >
           I design clean interfaces and engineer fast, reliable web software.
         </motion.p>
 
-        {/* Crisp white pill CTA */}
+        {/* Solid dark navy pill CTA */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -247,22 +224,133 @@ export default function HeroSection() {
             href="#contact"
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full bg-white px-9 py-3.5 text-[14.5px] sm:text-[15px] font-bold text-[#062035] shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-colors hover:bg-[#e5ebf1] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#89c2e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#062035]"
+            className="inline-flex items-center justify-center rounded-full bg-[#062035] px-9 py-3.5 text-[14.5px] sm:text-[15px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.2)] transition-colors hover:bg-[#0e476e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5da9d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dff2fc]"
           >
             Let&apos;s talk
           </motion.a>
         </motion.div>
       </div>
 
-      {/* Subtle architectural edge accents to balance widescreen space */}
-      <div
+      {/* Left Sailboat Illustration gently bobbing in the water */}
+      <motion.svg
+        viewBox="0 0 180 185"
+        fill="none"
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute left-10 top-1/2 -translate-y-1/2 h-40 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent"
-      />
-      <div
+        animate={isInView ? { y: [0, -2.5, 0, 1.5, 0], rotate: [-0.6, 0.5, -0.6] } : { y: 0, rotate: 0 }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-[4%] bottom-[38px] z-[5] hidden w-[132px] origin-bottom select-none sm:block md:left-[7%] md:w-[155px] will-change-transform"
+      >
+        {/* Mast & Pennant */}
+        <line x1="88" y1="22" x2="88" y2="146" stroke="#062035" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M88 22 L112 29 L88 35 Z" fill="#5da9d6" />
+
+        {/* Left dark navy jib sail */}
+        <path d="M83 38 L34 134 L83 128 Z" fill="#0d3b5c" />
+
+        {/* Right crisp white & sky-blue mainsail */}
+        <path d="M93 32 L144 126 L93 132 Z" fill="#ffffff" />
+        <path d="M93 92 L126 94 L144 126 L93 132 Z" fill="#9cd2f1" />
+
+        {/* Curved navy hull with crisp light-blue waterline trim */}
+        <path
+          d="M20 144 C48 138, 128 136, 160 132 C156 154, 144 168, 124 170 H44 C28 170, 22 158, 20 144 Z"
+          fill="#062035"
+        />
+        <path
+          d="M24 152 C56 146, 122 145, 156 141"
+          stroke="#5da9d6"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+      </motion.svg>
+
+      {/* Right Lighthouse Perched on a Rocky Islet IN the sea */}
+      <svg
+        viewBox="0 0 180 230"
+        fill="none"
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 h-40 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent"
-      />
+        className="pointer-events-none absolute right-[4%] bottom-[34px] z-[5] hidden w-[132px] select-none sm:block md:right-[7%] md:w-[156px]"
+      >
+        {/* Subtle glowing lantern beacon aura */}
+        <motion.circle
+          cx="90"
+          cy="56"
+          r="22"
+          fill="#8ad4f5"
+          animate={isInView ? { opacity: [0.16, 0.34, 0.16], scale: [0.95, 1.08, 0.95] } : { opacity: 0.22 }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "90px 56px" }}
+        />
+
+        {/* Lightning rod & dome roof */}
+        <line x1="90" y1="12" x2="90" y2="26" stroke="#062035" strokeWidth="2.8" strokeLinecap="round" />
+        <path d="M74 44 C74 30, 106 30, 106 44 Z" fill="#0d3b5c" />
+        <rect x="70" y="42" width="40" height="4" rx="2" fill="#062035" />
+
+        {/* Lantern room (glowing sky-blue glass) */}
+        <rect x="75" y="46" width="30" height="20" fill="#bce6fc" />
+        <line x1="82" y1="46" x2="82" y2="66" stroke="#062035" strokeWidth="1.8" />
+        <line x1="98" y1="46" x2="98" y2="66" stroke="#062035" strokeWidth="1.8" />
+        <circle cx="90" cy="56" r="6" fill="#ffffff" />
+
+        {/* Gallery walkway ledge */}
+        <rect x="66" y="66" width="48" height="5" rx="2" fill="#062035" />
+
+        {/* Keeper's small side cottage */}
+        <rect x="114" y="152" width="34" height="32" fill="#ffffff" />
+        <path d="M108 154 L131 138 L154 154 Z" fill="#0d3b5c" />
+        <rect x="128" y="162" width="7" height="9" rx="1" fill="#062035" />
+
+        {/* Tapered striped lighthouse tower */}
+        <path d="M74 71 H106 L120 186 H60 Z" fill="#ffffff" />
+        {/* Top navy stripe */}
+        <path d="M73 84 H107 L110 108 H70 Z" fill="#0d3b5c" />
+        {/* Middle navy stripe */}
+        <path d="M67 132 H113 L116 156 H64 Z" fill="#0d3b5c" />
+        {/* Small window in upper middle */}
+        <rect x="86" y="114" width="8" height="12" rx="4" fill="#062035" />
+        {/* Arched doorway at base */}
+        <path d="M82 186 V171 C82 165, 98 165, 98 171 V186 Z" fill="#062035" />
+
+        {/* Dark navy rocky islet sitting solidly IN the wave */}
+        <path
+          d="M20 202 C28 182, 54 174, 88 174 C122 174, 150 184, 160 202 L168 220 H12 Z"
+          fill="#0d3b5c"
+        />
+        <path
+          d="M36 196 C52 182, 74 178, 92 180 C114 182, 134 190, 146 202"
+          stroke="#4c88b0"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeOpacity="0.45"
+        />
+      </svg>
+
+      {/* Bottom Ocean Waves blending seamlessly into ServicesSection */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 96"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-[58px] w-full sm:h-[76px]"
+      >
+        {/* Back pale sky-blue swell */}
+        <path
+          d="M0 30 C280 12, 600 44, 920 24 C1180 8, 1340 22, 1440 16 V96 H0 Z"
+          fill="#bfe5fa"
+        />
+        {/* Front soft sky-blue wave lapping across sailboat hull & lighthouse rock */}
+        <path
+          d="M0 44 C320 62, 680 28, 1020 48 C1220 58, 1360 40, 1440 44 V96 H0 Z"
+          fill="#9fd4f2"
+          fillOpacity="0.88"
+        />
+        {/* Clean crisp white transition wave into ServicesSection */}
+        <path
+          d="M0 78 C360 88, 760 68, 1140 82 C1290 88, 1380 76, 1440 78 V96 H0 Z"
+          fill="#ffffff"
+        />
+      </svg>
     </section>
   );
 }

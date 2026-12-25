@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import NavCrab from "@/components/NavCrab";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/" },
@@ -43,14 +42,6 @@ export default function Navbar() {
 
   const active = clickedActive ?? routeActive;
 
-  const navRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-
-  const fishTargetIndex = Math.max(
-    0,
-    NAV_ITEMS.findIndex((item) => item.id === active)
-  );
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 60);
@@ -68,7 +59,7 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Primary navigation"
-        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full bg-white px-4 sm:px-5 pt-2 pb-3 sm:pt-2.5 sm:pb-3.5 transition-shadow duration-300 ${
+        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full bg-white px-4 sm:px-5 py-2 sm:py-2.5 transition-shadow duration-300 ${
           scrolled
             ? "shadow-[0_12px_36px_rgba(6,32,53,0.14)] border border-[#e5ebf1]"
             : "shadow-[0_10px_32px_rgba(0,0,0,0.22)] border border-white"
@@ -81,43 +72,49 @@ export default function Navbar() {
           aria-label="Jeremiah home"
         >
           <Image
-            src="/logo/jeremiah-logo-black.png"
+            src="/logo/jeremiah-cargo.png"
             alt="Jeremiah"
             width={3132}
             height={920}
-            className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             priority
           />
         </Link>
 
-        {/* Desktop links + Canvas jumping fish */}
+        {/* Desktop links */}
         <div className="relative hidden md:block pr-1">
           <ul
-            ref={navRef}
             className="relative z-10 flex items-center gap-1"
             onMouseLeave={() => setHovered(null)}
           >
-            {NAV_ITEMS.map((item, idx) => {
+            {NAV_ITEMS.map((item) => {
               const isActive = active === item.id;
               const isHovered = hovered === item.id;
               return (
                 <li
                   key={item.id}
-                  ref={(el) => {
-                    itemRefs.current[idx] = el;
-                  }}
                   className="relative"
                 >
                   <Link
                     href={item.href}
                     onClick={() => setClickedActive(item.id)}
                     onMouseEnter={() => setHovered(item.id)}
-                    className={`relative z-10 block rounded-full px-4 py-1.5 text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                      isActive || isHovered
-                        ? "text-[#062035]"
-                        : "text-[#062035]/70"
-                    }`}
+                    className={`relative z-10 block rounded-full px-4 py-1.5 text-[14px] font-semibold transition-colors whitespace-nowrap ${isActive || isHovered
+                      ? "text-[#062035]"
+                      : "text-[#062035]/70"
+                      }`}
                   >
+                    {isActive && !hovered && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 -z-10 rounded-full bg-[#dff2fc]"
+                      />
+                    )}
                     {isHovered && (
                       <motion.span
                         layoutId="nav-hover-pill"
@@ -135,12 +132,6 @@ export default function Navbar() {
               );
             })}
           </ul>
-
-          <NavCrab
-            navRef={navRef}
-            itemRefs={itemRefs}
-            targetIndex={fishTargetIndex}
-          />
         </div>
 
         {/* Mobile menu button */}
@@ -177,11 +168,10 @@ export default function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                        isActive
-                          ? "bg-[#e5ebf1] text-[#062035]"
-                          : "text-[#062035]/75 hover:bg-[#e5ebf1]/60 hover:text-[#062035]"
-                      }`}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors ${isActive
+                        ? "bg-[#e5ebf1] text-[#062035]"
+                        : "text-[#062035]/75 hover:bg-[#e5ebf1]/60 hover:text-[#062035]"
+                        }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
