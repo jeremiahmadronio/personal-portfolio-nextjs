@@ -44,7 +44,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY > 40);
     };
 
     handleScroll();
@@ -53,16 +53,20 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-4 sm:top-6 inset-x-0 z-[100] flex flex-col items-center px-4 pointer-events-none">
+    <header
+      className={`fixed inset-x-0 z-[100] flex flex-col items-center px-4 pointer-events-none transition-[top] duration-300 ease-out ${
+        scrolled ? "top-2.5 sm:top-3" : "top-4 sm:top-6"
+      }`}
+    >
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Primary navigation"
-        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full bg-white px-4 sm:px-5 py-2 sm:py-2.5 transition-shadow duration-300 ${
+        className={`pointer-events-auto flex w-full max-w-[780px] items-center justify-between rounded-full bg-white/[0.97] backdrop-blur-md px-4 sm:px-5 transition-all duration-300 ease-out ${
           scrolled
-            ? "shadow-[0_12px_36px_rgba(6,32,53,0.14)] border border-[#e5ebf1]"
-            : "shadow-[0_10px_32px_rgba(0,0,0,0.22)] border border-white"
+            ? "py-1.5 sm:py-2 border border-[#c8dced] shadow-[0_14px_34px_rgba(6,32,53,0.14),0_4px_10px_rgba(6,32,53,0.06)]"
+            : "py-2 sm:py-2.5 border border-[#d6e5f2] shadow-[0_10px_28px_rgba(6,32,53,0.10),0_2px_6px_rgba(6,32,53,0.05)]"
         }`}
       >
         <Link

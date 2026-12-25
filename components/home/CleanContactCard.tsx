@@ -24,7 +24,7 @@ export default function CleanContactCard() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16 sm:py-22">
+    <section className="relative w-full overflow-hidden bg-white pt-4 pb-16 sm:pt-6 sm:pb-22">
       <div className="mx-auto max-w-[1060px] px-6 sm:px-10">
         <div className="grid grid-cols-1 items-center gap-10 rounded-[2.25rem] bg-[#062035] p-8 sm:p-12 lg:grid-cols-12 lg:gap-12 shadow-[0_24px_60px_rgba(6,32,53,0.16)]">
           {/* Left Intro */}

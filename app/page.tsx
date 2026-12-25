@@ -4,7 +4,6 @@ import MyLatestWorkShowcase from "@/components/home/MyLatestWorkShowcase";
 import TechWaveMarquee from "@/components/home/TechWaveMarquee";
 import HighlightsCarousel from "@/components/home/HighlightsCarousel";
 import StatsSplitSection from "@/components/home/StatsSplitSection";
-import FeaturedProjectsSlider from "@/components/home/FeaturedProjectsSlider";
 import CleanContactCard from "@/components/home/CleanContactCard";
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
       <TechWaveMarquee />
       <HighlightsCarousel />
       <StatsSplitSection />
-      <FeaturedProjectsSlider />
       <CleanContactCard />
     </main>
   );

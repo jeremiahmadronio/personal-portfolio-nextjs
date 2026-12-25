@@ -21,14 +21,14 @@ interface ServiceItem {
   buttonClass: string;
 }
 
-const SERVICES: ServiceItem[] = [
+const WORK_SERVICES: ServiceItem[] = [
   {
     id: "backend",
     number: "01",
-    title: "Backend & APIs",
+    title: "Backend & Architecture",
     description:
-      "Scalable RESTful services, clean layered architecture, and resilient business logic engineered with Java and Spring Boot.",
-    tags: ["Java", "Spring Boot", "REST API"],
+      "Predictable REST APIs built with Java and Spring Boot, using layered architecture and SOLID principles so code stays easy to maintain.",
+    tags: ["Java", "Spring Boot", "SOLID"],
     isDark: true,
     bgClass: "bg-[#062035]",
     textClass: "text-white",
@@ -43,8 +43,8 @@ const SERVICES: ServiceItem[] = [
     number: "02",
     title: "Application Security",
     description:
-      "Secure-by-design backends hardened against OWASP Top 10 risks, with Spring Security, JWT/OAuth2, and strict RBAC.",
-    tags: ["AppSec", "Spring Security", "OWASP"],
+      "OWASP-aligned backends featuring Spring Security, JWT, MFA, strict RBAC, input validation, parameterized queries, AES-256-GCM encryption, and audit logs.",
+    tags: ["Spring Security", "JWT & MFA", "AES-256-GCM"],
     isDark: false,
     bgClass: "bg-[#89c2e6]",
     textClass: "text-[#062035]",
@@ -56,10 +56,10 @@ const SERVICES: ServiceItem[] = [
   {
     id: "architecture",
     number: "03",
-    title: "Data & System Design",
+    title: "Database & Data Integrity",
     description:
-      "Well-modeled relational databases, query tuning, and clean service boundaries built to handle real production load.",
-    tags: ["PostgreSQL", "JPA / Hibernate", "Microservices"],
+      "Normalized PostgreSQL schemas (1NF, 2NF, 3NF), clean entity relationships, and safe delete workflows that keep records accurate and traceable.",
+    tags: ["PostgreSQL", "JPA / Hibernate", "1NF–3NF", "Audit Trails"],
     isDark: true,
     bgClass: "bg-[#0e476e]",
     textClass: "text-white",
@@ -71,10 +71,10 @@ const SERVICES: ServiceItem[] = [
   {
     id: "deployment",
     number: "04",
-    title: "Cloud & Reliability",
+    title: "Testing & Deployment",
     description:
-      "Containerized deployments, automated CI/CD pipelines, and structured logging that keep services observable and dependable.",
-    tags: ["Docker", "CI/CD", "Linux"],
+      "Automated JUnit test suites, Dockerized builds, and CI/CD pipelines deployed on DigitalOcean and Vercel, with foundational knowledge of AWS cloud services.",
+    tags: ["JUnit", "Docker", "CI/CD", "DigitalOcean", "Vercel", "AWS"],
     isDark: false,
     bgClass: "bg-[#e5ebf1]",
     textClass: "text-[#062035]",
@@ -84,6 +84,75 @@ const SERVICES: ServiceItem[] = [
     buttonClass: "bg-[#062035] text-white hover:bg-[#0e476e]",
   },
 ];
+
+const FREELANCE_SERVICES: ServiceItem[] = [
+  {
+    id: "backend",
+    number: "01",
+    title: "Custom Web Apps",
+    description:
+      "From admin dashboards to full internal systems, I build end-to-end web apps tailored to how your team actually works.",
+    tags: ["Web Apps", "Dashboards", "Internal Tools"],
+    isDark: true,
+    bgClass: "bg-[#062035]",
+    textClass: "text-white",
+    subTextClass: "text-white/78",
+    numberClass: "text-[#89c2e6]",
+    tagClass: "border-white/20 bg-white/[0.06] text-white/90",
+    buttonClass:
+      "bg-white text-[#062035] hover:bg-[#e5ebf1] shadow-[0_8px_20px_rgba(0,0,0,0.2)]",
+  },
+  {
+    id: "appsec",
+    number: "02",
+    title: "Bug Fixes & Updates",
+    description:
+      "Stuck with broken features, failing APIs, or messy code? I find the root cause and fix it without breaking the rest of your app.",
+    tags: ["Bug Fixes", "API Fixes", "Code Cleanup"],
+    isDark: false,
+    bgClass: "bg-[#89c2e6]",
+    textClass: "text-[#062035]",
+    subTextClass: "text-[#062035]/80",
+    numberClass: "text-[#062035]/70",
+    tagClass: "border-[#062035]/20 bg-[#062035]/[0.07] text-[#062035]",
+    buttonClass: "bg-[#062035] text-white hover:bg-[#0e476e]",
+  },
+  {
+    id: "architecture",
+    number: "03",
+    title: "Security & Data Safety",
+    description:
+      "I protect your business data with proper logins, MFA, user permissions, encryption, and audit logs so nothing goes missing.",
+    tags: ["Logins & MFA", "User Roles", "Audit Logs"],
+    isDark: true,
+    bgClass: "bg-[#0e476e]",
+    textClass: "text-white",
+    subTextClass: "text-white/80",
+    numberClass: "text-[#89c2e6]",
+    tagClass: "border-white/20 bg-white/[0.08] text-white/90",
+    buttonClass: "bg-white text-[#062035] hover:bg-[#e5ebf1]",
+  },
+  {
+    id: "deployment",
+    number: "04",
+    title: "Upgrades & Maintenance",
+    description:
+      "I clean up slow apps, improve messy databases, and set up automated tests and deployments so updates stay stress-free.",
+    tags: ["Performance", "Database", "CI/CD"],
+    isDark: false,
+    bgClass: "bg-[#e5ebf1]",
+    textClass: "text-[#062035]",
+    subTextClass: "text-[#062035]/75",
+    numberClass: "text-[#0e476e]",
+    tagClass: "border-[#062035]/15 bg-white/80 text-[#062035]",
+    buttonClass: "bg-[#062035] text-white hover:bg-[#0e476e]",
+  },
+];
+
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+
+const SERVICES = IS_FREELANCE_MODE ? FREELANCE_SERVICES : WORK_SERVICES;
 
 export default function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -103,9 +172,19 @@ export default function ServicesSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-8 sm:mb-11 max-w-2xl text-center text-[1.75rem] sm:text-[2.35rem] lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#062035]"
         >
-          Engineered for reliability,
-          <br />
-          secured from API to production.
+          {IS_FREELANCE_MODE ? (
+            <>
+              Built for your business,
+              <br />
+              ready to launch and scale.
+            </>
+          ) : (
+            <>
+              Engineered for reliability,
+              <br />
+              secured from API to production.
+            </>
+          )}
         </motion.h2>
 
         <div

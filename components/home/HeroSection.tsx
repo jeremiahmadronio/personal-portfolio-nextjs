@@ -3,27 +3,67 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 const AVATAR_SRC = "/asset/profile.jpg";
-const ROTATING_WORDS = [
-  "web application",
-  "digital solutions",
-  "custom systems",
-  "reliable software",
-];
+
+type PortfolioMode = "work" | "freelance";
+
+const HERO_COPY: Record<
+  PortfolioMode,
+  {
+    badge: string;
+    line2Prefix: string;
+    rotatingWords: readonly string[];
+    line3Prefix: string;
+    underlined: string;
+    subheadline: string;
+  }
+> = {
+  work: {
+    badge: "Software Engineer",
+    line2Prefix: "I build",
+    rotatingWords: ["web apps", "backend systems", "custom software"],
+    line3Prefix: "people can",
+    underlined: "rely on",
+    subheadline:
+      "I work across the full stack, writing clean backend code and simple interfaces that are easy to maintain.",
+  },
+  freelance: {
+    badge: "Full-Stack Developer",
+    line2Prefix: "I",
+    rotatingWords: [
+      "build web apps",
+      "create internal tools",
+      "fix broken features",
+      "upgrade slow systems",
+    ],
+    line3Prefix: "so your team can",
+    underlined: "move faster",
+    subheadline:
+      "Whether you need a new app from scratch or someone to fix a buggy system, I write clean code you can rely on.",
+  },
+};
+
+const ACTIVE_MODE: PortfolioMode =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance"
+    ? "freelance"
+    : "work";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.15 });
   const [wordIndex, setWordIndex] = useState(0);
+  const copy = HERO_COPY[ACTIVE_MODE];
+  const rotatingWords = copy.rotatingWords;
 
   useEffect(() => {
     if (!isInView) return;
     const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+      setWordIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 2600);
     return () => clearInterval(interval);
-  }, [isInView]);
+  }, [isInView, rotatingWords.length]);
 
   return (
     <section
@@ -107,7 +147,7 @@ export default function HeroSection() {
           className="mb-6 inline-flex items-center rounded-full border border-[#d6e7f4] bg-white px-5 py-1.5 shadow-[0_6px_16px_rgba(6,32,53,0.05)]"
         >
           <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#062035]">
-            Software Engineer
+            {copy.badge}
           </span>
         </motion.div>
 
@@ -144,11 +184,11 @@ export default function HeroSection() {
             <span>Jeremiah.</span>
           </span>
 
-          {/* Line 2 — "I build" stays locked in place while rotating phrases expand cleanly to the right */}
+          {/* Line 2 — prefix stays locked in place while rotating phrases expand cleanly to the right */}
           <span className="mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1">
-            <span className="shrink-0">I build</span>
+            <span className="shrink-0">{copy.line2Prefix}</span>
             <span className="relative inline-grid h-[1.18em] items-center overflow-hidden text-left text-[#185178]">
-              {ROTATING_WORDS.map((word) => (
+              {rotatingWords.map((word) => (
                 <span
                   key={word}
                   aria-hidden="true"
@@ -159,14 +199,14 @@ export default function HeroSection() {
               ))}
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={ROTATING_WORDS[wordIndex]}
+                  key={rotatingWords[wordIndex]}
                   initial={{ y: "80%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
                   exit={{ y: "-80%", opacity: 0 }}
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                   className="col-start-1 row-start-1 whitespace-nowrap text-left"
                 >
-                  {ROTATING_WORDS[wordIndex]}
+                  {rotatingWords[wordIndex]}
                 </motion.span>
               </AnimatePresence>
             </span>
@@ -174,32 +214,34 @@ export default function HeroSection() {
 
           {/* Line 3 */}
           <span className="mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
-            <span>that help</span>
-            <span className="relative inline-block">
-              <span className="relative z-10">businesses</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 280 18"
-                fill="none"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute -bottom-1.5 sm:-bottom-2 left-0 h-3 sm:h-4 w-full"
-              >
-                <motion.path
-                  d="M4 13C72 3 198 2 276 11"
-                  stroke="#5da9d6"
-                  strokeWidth="5.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.45,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
-              </svg>
+            <span>{copy.line3Prefix}</span>
+            <span className="whitespace-nowrap">
+              <span className="relative inline-block">
+                <span className="relative z-10">{copy.underlined}</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 280 18"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute -bottom-1.5 sm:-bottom-2 left-0 h-3 sm:h-4 w-full"
+                >
+                  <motion.path
+                    d="M4 13C72 3 198 2 276 11"
+                    stroke="#5da9d6"
+                    strokeWidth="5.5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  />
+                </svg>
+              </span>
+              <span>.</span>
             </span>
-            <span>grow.</span>
           </span>
         </motion.h1>
 
@@ -210,24 +252,42 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-xl text-balance text-[15px] sm:text-[16.5px] leading-[1.6] text-[#3b5d76]"
         >
-          I design clean interfaces and engineer fast, reliable web software.
+          {copy.subheadline}
         </motion.p>
 
-        {/* Solid dark navy pill CTA */}
+        {/* Solid dark navy pill CTA with subtle occasional playful nudge */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 sm:mt-9"
         >
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.03, y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full bg-[#062035] px-9 py-3.5 text-[14.5px] sm:text-[15px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.2)] transition-colors hover:bg-[#0e476e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5da9d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dff2fc]"
+          <motion.div
+            animate={
+              isInView
+                ? {
+                    rotate: [0, -2.5, 2.5, -1.5, 1.5, 0],
+                    scale: [1, 1.035, 1.035, 1.015, 1.015, 1],
+                  }
+                : { rotate: 0, scale: 1 }
+            }
+            transition={{
+              duration: 0.75,
+              repeat: Infinity,
+              repeatDelay: 3.8,
+              ease: "easeInOut",
+            }}
+            whileHover={{ scale: 1.05, y: -2, rotate: 0 }}
+            whileTap={{ scale: 0.96 }}
+            className="inline-block will-change-transform"
           >
-            Let&apos;s talk
-          </motion.a>
+            <Link
+              href="/projects"
+              className="inline-flex items-center justify-center rounded-full bg-[#062035] px-9 py-3.5 text-[14.5px] sm:text-[15px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.2)] transition-colors hover:bg-[#0e476e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5da9d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dff2fc]"
+            >
+              View projects
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
 
