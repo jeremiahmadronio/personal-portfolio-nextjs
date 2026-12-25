@@ -252,8 +252,8 @@ export default function CargoShipHeroArt() {
         {/* 2) Cargo Ship facing RIGHT — gently bobbing in place inside the ocean */}
         <g>
           <motion.g
-            animate={{ y: [0, -4, 0, 2.5, 0], rotate: [-0.35, 0.45, -0.25, 0.25, -0.35] }}
-            transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ y: [0, -2, 0, 1.2, 0], rotate: [-0.18, 0.2, -0.14, 0.14, -0.18] }}
+            transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}
             style={{ transformOrigin: "340px 270px" }}
             className="will-change-transform"
           >

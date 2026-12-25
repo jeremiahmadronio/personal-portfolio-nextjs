@@ -676,9 +676,9 @@ export default function CargoStackSection() {
       {/* Harbor Pier & Port Gantry Crane Silhouette (LEFT Side — visible & anchored in water) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute left-0 bottom-[62px] z-[5] w-[260px] xl:w-[320px] select-none opacity-[0.68]"
+        className="pointer-events-none hidden lg:block absolute left-0 bottom-[18px] z-[5] w-[260px] xl:w-[320px] select-none opacity-[0.68]"
       >
-        <svg viewBox="0 0 320 260" fill="none" className="w-full h-auto -scale-x-100">
+        <svg viewBox="0 0 320 298" fill="none" className="w-full h-auto -scale-x-100">
           {/* Tall Port Gantry Crane */}
           <g stroke="#5a89a8" strokeWidth="3.5" strokeLinecap="square" strokeLinejoin="miter">
             {/* Main A-frame legs */}
@@ -710,13 +710,13 @@ export default function CargoStackSection() {
           <rect x="256" y="206" width="58" height="20" rx="1.5" fill="#9cc0d6" />
           <rect x="268" y="186" width="46" height="20" rx="1.5" fill="#b4d0e2" />
 
-          {/* Wooden / Concrete Pier Deck & Support Pilings (dipping into water!) */}
+          {/* Wooden / Concrete Pier Deck & Support Pilings (extending deep into the sea wave!) */}
           <rect x="138" y="224" width="182" height="10" rx="2" fill="#6f9cb8" />
-          <rect x="150" y="234" width="7" height="36" fill="#527f9d" />
-          <rect x="184" y="234" width="7" height="36" fill="#527f9d" />
-          <rect x="218" y="234" width="7" height="36" fill="#527f9d" />
-          <rect x="252" y="234" width="7" height="36" fill="#527f9d" />
-          <rect x="286" y="234" width="7" height="36" fill="#527f9d" />
+          <rect x="150" y="234" width="7" height="64" fill="#527f9d" />
+          <rect x="184" y="234" width="7" height="64" fill="#527f9d" />
+          <rect x="218" y="234" width="7" height="64" fill="#527f9d" />
+          <rect x="252" y="234" width="7" height="64" fill="#527f9d" />
+          <rect x="286" y="234" width="7" height="64" fill="#527f9d" />
 
           {/* Mooring Bollard + subtle harbor beacon light */}
           <rect x="148" y="216" width="6" height="8" rx="1" fill="#46728f" />

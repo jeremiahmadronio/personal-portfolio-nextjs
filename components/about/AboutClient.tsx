@@ -158,37 +158,63 @@ export default function AboutClient() {
 
   return (
     <main className="relative w-full overflow-x-clip bg-white text-[#062035]">
-      {/* 1. About Hero (Rich Deep Ocean Blue — seamless studio portrait glow tucked behind wave) */}
-      <section
-        className="relative isolate w-full overflow-hidden bg-[#08304d] pt-28 pb-16 sm:pt-34 sm:pb-20 text-white"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 46% 78% at 73% 56%, rgba(19, 88, 136, 0.62) 0%, rgba(8, 48, 77, 0) 72%), linear-gradient(160deg, #0d466d 0%, #08304d 55%, #051f33 100%)",
-        }}
-      >
-        {/* Subtle blueprint grid matching Projects & Architecture */}
+      {/* 1. About Hero (Bright Ocean Daylight Sky + Lifebuoy Portrait Frame) */}
+      <section className="relative isolate w-full overflow-hidden bg-[#dff2fc] pt-28 pb-20 sm:pt-36 sm:pb-24 text-[#062035]">
+        {/* Soft vertical sky wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, #e8f6fe 0%, #dff2fc 65%, #d6ecf9 100%)",
+          }}
+        />
+
+        {/* Subtle 52px blueprint grid matching Projects & Architecture */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(14,71,110,0.042) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,71,110,0.042) 1px, transparent 1px)",
             backgroundSize: "52px 52px",
-            maskImage:
-              "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-[1060px] px-6 sm:px-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+
+        {/* Two soft static coastal clouds */}
+        <svg
+          viewBox="0 0 180 62"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[4%] top-[14%] hidden w-[160px] opacity-85 sm:block"
+        >
+          <path
+            d="M36 52 H148 C164 52, 174 42, 172 30 C170 20, 160 14, 149 16 C144 6, 130 2, 118 8 C108 1, 92 2, 82 10 C68 6, 52 14, 48 26 C34 25, 22 33, 22 42 C22 48, 28 52, 36 52 Z"
+            fill="#ffffff"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 180 62"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[5%] top-[19%] hidden w-[150px] opacity-80 sm:block"
+        >
+          <path
+            d="M36 52 H148 C164 52, 174 42, 172 30 C170 20, 160 14, 149 16 C144 6, 130 2, 118 8 C108 1, 92 2, 82 10 C68 6, 52 14, 48 26 C34 25, 22 33, 22 42 C22 48, 28 52, 36 52 Z"
+            fill="#ffffff"
+          />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1080px] px-6 sm:px-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Editorial Intro Copy */}
-            <div className="lg:col-span-7">
-              <h1 className="text-[2.7rem] sm:text-[3.6rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-white">
-                I&apos;m Jeremiah.
+            <div className="lg:col-span-6">
+              <h1 className="text-[2.85rem] sm:text-[3.75rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#062035]">
+                I&apos;m{" "}
+                <span className="text-[#12669e]">Jeremiah.</span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-[16px] sm:text-[17px] leading-[1.7] text-white/85">
+              <p className="mt-5 max-w-md text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[#3b5d76]">
                 A software engineer from Quezon City who enjoys building
                 helpful, dependable web apps. I care about keeping things
                 simple, easy to use, and safe for the people who rely on them.
@@ -197,40 +223,77 @@ export default function AboutClient() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/projects"
-                  className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#062035] shadow-[0_10px_24px_rgba(6,32,53,0.18)] transition-colors hover:bg-[#e5ebf1]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#062035] px-6 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.16)] transition-colors hover:bg-[#0e476e]"
                 >
                   <span>View projects</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#062035] shadow-[0_6px_18px_rgba(6,32,53,0.06)] transition-colors hover:bg-[#f0f7fc]"
                 >
                   <span>Contact me</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right Seamless Unboxed Portrait tucked cleanly behind the white wave */}
-            <div className="relative lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[380px] sm:max-w-[430px] lg:-mb-20 lg:translate-x-8 xl:translate-x-12">
-                {/* Portrait with tighter multi-stop radial feather — zero straight edge anywhere */}
-                <div
-                  className="relative aspect-[4/4.6] w-full"
-                  style={{
-                    maskImage:
-                      "radial-gradient(ellipse 68% 78% at 50% 56%, black 44%, rgba(0,0,0,0.5) 68%, transparent 92%)",
-                    WebkitMaskImage:
-                      "radial-gradient(ellipse 68% 78% at 50% 56%, black 44%, rgba(0,0,0,0.5) 68%, transparent 92%)",
-                  }}
+            {/* Right Maritime Lifebuoy Ring — gently rotating ring, upright portrait seated IN the sea */}
+            <div className="relative flex justify-center lg:col-span-6 lg:justify-end">
+              <div className="relative h-[290px] w-[290px] translate-y-6 sm:h-[352px] sm:w-[352px] sm:translate-y-10 lg:translate-y-14 select-none">
+                {/* Pure SVG Maritime Lifebuoy Ring — slowly rotates while portrait stays upright */}
+                <motion.svg
+                  viewBox="0 0 400 400"
+                  fill="none"
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                  className="pointer-events-none absolute inset-0 h-full w-full origin-center drop-shadow-[0_14px_28px_rgba(6,32,53,0.14)] will-change-transform"
                 >
+                  {/* Base white lifebuoy ring */}
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="166"
+                    stroke="#ffffff"
+                    strokeWidth="44"
+                  />
+                  {/* 4 evenly spaced sky-blue segments */}
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="166"
+                    stroke="#58a8d8"
+                    strokeWidth="44"
+                    strokeDasharray="130.38 130.38"
+                    transform="rotate(-22.5 200 200)"
+                  />
+                  {/* 8 crisp navy strap dividers */}
+                  {[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((deg) => (
+                    <line
+                      key={deg}
+                      x1="200"
+                      y1="12"
+                      x2="200"
+                      y2="56"
+                      stroke="#062035"
+                      strokeWidth="4.5"
+                      transform={`rotate(${deg} 200 200)`}
+                    />
+                  ))}
+                  {/* Subtle outer & inner ring borders */}
+                  <circle cx="200" cy="200" r="188" stroke="#0b3b5c" strokeOpacity="0.16" strokeWidth="1.5" />
+                  <circle cx="200" cy="200" r="144" stroke="#0b3b5c" strokeOpacity="0.2" strokeWidth="1.5" />
+                </motion.svg>
+
+                {/* Circular Portrait centered inside the lifebuoy */}
+                <div className="absolute inset-[14%] overflow-hidden rounded-full bg-[#0b3e63] shadow-[inset_0_10px_28px_rgba(6,32,53,0.35)]">
                   <Image
                     src="/asset/profile-ocean.jpg"
                     alt="Jeremiah portrait"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 84vw, 430px"
-                    className="object-cover object-top brightness-[0.94] contrast-[1.03]"
+                    sizes="(max-width: 1024px) 68vw, 290px"
+                    className="object-cover object-top"
                   />
                 </div>
               </div>
@@ -238,15 +301,165 @@ export default function AboutClient() {
           </div>
         </div>
 
-        {/* Soft wave edge along bottom of hero so the portrait base tucks cleanly behind the wave */}
+        {/* Distant subtle cargo ship sailing calmly on the left horizon (keeps the portfolio ship motif alive) */}
+        <motion.svg
+          viewBox="0 0 280 116"
+          fill="none"
+          aria-hidden="true"
+          animate={{ y: [0, -1.8, 0, 1.2, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -left-3 bottom-[68px] z-0 hidden w-[210px] opacity-[0.42] select-none sm:block lg:left-[1%] lg:w-[250px] will-change-transform"
+        >
+          {/* Bridge / superstructure (left stern) */}
+          <rect x="28" y="34" width="38" height="44" rx="2" fill="#e8f3fa" />
+          <rect x="34" y="20" width="26" height="16" rx="1.5" fill="#dcebf6" />
+          <line x1="47" y1="8" x2="47" y2="20" stroke="#5385a3" strokeWidth="2" strokeLinecap="round" />
+          <line x1="39" y1="13" x2="55" y2="13" stroke="#5385a3" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Bridge windows */}
+          <rect x="39" y="25" width="4" height="3.5" rx="0.5" fill="#639ec2" />
+          <rect x="45" y="25" width="4" height="3.5" rx="0.5" fill="#639ec2" />
+          <rect x="51" y="25" width="4" height="3.5" rx="0.5" fill="#639ec2" />
+          <rect x="35" y="42" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+          <rect x="43" y="42" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+          <rect x="51" y="42" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+          <rect x="35" y="52" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+          <rect x="43" y="52" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+          <rect x="51" y="52" width="4.5" height="4.5" rx="0.5" fill="#639ec2" />
+
+          {/* Stacked shipping containers in muted ocean palette */}
+          <g>
+            {/* Bottom row */}
+            <rect x="74" y="61" width="32" height="17" rx="1.5" fill="#2c6080" />
+            <rect x="108" y="61" width="32" height="17" rx="1.5" fill="#4f8fb8" />
+            <rect x="142" y="61" width="32" height="17" rx="1.5" fill="#7bb6d9" />
+            <rect x="176" y="61" width="32" height="17" rx="1.5" fill="#3a7499" />
+            {/* Top row */}
+            <rect x="74" y="42" width="32" height="17" rx="1.5" fill="#4f8fb8" />
+            <rect x="108" y="42" width="32" height="17" rx="1.5" fill="#89c2e3" />
+            <rect x="142" y="42" width="32" height="17" rx="1.5" fill="#2c6080" />
+            <rect x="176" y="42" width="32" height="17" rx="1.5" fill="#c9e2f2" />
+          </g>
+
+          {/* Bow mast */}
+          <line x1="230" y1="54" x2="230" y2="76" stroke="#5385a3" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="230" cy="52" r="2.2" fill="#5385a3" />
+
+          {/* Ship hull tapering cleanly toward bow */}
+          <path
+            d="M16 76 H258 L244 102 C242 105, 238 106, 234 106 H28 C23 106, 20 103, 19 99 L16 76 Z"
+            fill="#1f4f6e"
+          />
+          {/* Subtle hull accent line */}
+          <line x1="28" y1="88" x2="226" y2="88" stroke="#6aa9cc" strokeOpacity="0.45" strokeWidth="1.4" strokeLinecap="round" />
+        </motion.svg>
+
+        {/* Serene tropical beach shoreline, teal coastal hills & palm trees spanning behind the lifebuoy */}
+        <svg
+          viewBox="0 0 1440 300"
+          fill="none"
+          aria-hidden="true"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[258px] w-full select-none sm:h-[296px]"
+        >
+          {/* Distant hazy teal-blue hills */}
+          <path
+            d="M420 220 C520 185, 620 198, 760 192 C900 186, 1020 148, 1180 142 C1295 138, 1380 120, 1440 128 V230 H420 Z"
+            fill="#a7ceda"
+            fillOpacity="0.65"
+          />
+          {/* Closer soft sage-teal coastal hill */}
+          <path
+            d="M780 228 C890 196, 1010 196, 1125 166 C1225 140, 1330 148, 1440 124 V240 H780 Z"
+            fill="#6ca3b0"
+            fillOpacity="0.78"
+          />
+          {/* Dark foreground tropical hillside */}
+          <path
+            d="M1110 232 C1210 196, 1320 180, 1440 164 V240 H1110 Z"
+            fill="#3f7c8a"
+            fillOpacity="0.82"
+          />
+
+          {/* LEFT small distant palm tree peeking beside lifebuoy */}
+          <g opacity="0.82">
+            <path d="M565 202 Q570 176, 578 156" stroke="#5b909d" strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M578 156 Q558 144, 540 154 Q559 152, 578 156 Z" fill="#639da9" />
+            <path d="M578 156 Q564 134, 546 132 Q562 142, 578 156 Z" fill="#77b0bb" />
+            <path d="M578 156 Q586 132, 606 134 Q589 143, 578 156 Z" fill="#639da9" />
+            <path d="M578 156 Q598 148, 612 162 Q594 156, 578 156 Z" fill="#558d99" />
+            <path d="M578 156 Q564 166, 554 180 Q568 168, 578 156 Z" fill="#508794" />
+          </g>
+
+          {/* RIGHT tall foreground palm tree */}
+          <g>
+            <path d="M1268 196 Q1282 134, 1300 72" stroke="#4d828f" strokeWidth="7" strokeLinecap="round" />
+            <path d="M1300 72 Q1260 44, 1218 58 Q1260 58, 1300 72 Z" fill="#4f929f" />
+            <path d="M1300 72 Q1274 28, 1236 22 Q1266 42, 1300 72 Z" fill="#66aab5" />
+            <path d="M1300 72 Q1312 22, 1352 18 Q1324 40, 1300 72 Z" fill="#4d8f9c" />
+            <path d="M1300 72 Q1344 48, 1384 68 Q1344 62, 1300 72 Z" fill="#60a3b0" />
+            <path d="M1300 72 Q1270 84, 1244 114 Q1276 92, 1300 72 Z" fill="#427f8c" />
+            <path d="M1300 72 Q1328 84, 1352 114 Q1326 90, 1300 72 Z" fill="#427f8c" />
+          </g>
+
+          {/* RIGHT mid-height palm tree */}
+          <g>
+            <path d="M1214 210 Q1206 172, 1196 142" stroke="#538a96" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M1196 142 Q1170 124, 1146 134 Q1172 134, 1196 142 Z" fill="#5e9ca8" />
+            <path d="M1196 142 Q1180 112, 1156 108 Q1176 122, 1196 142 Z" fill="#6eb0bc" />
+            <path d="M1196 142 Q1214 112, 1238 118 Q1216 126, 1196 142 Z" fill="#5393a0" />
+            <path d="M1196 142 Q1226 132, 1246 148 Q1222 140, 1196 142 Z" fill="#5e9ca8" />
+            <path d="M1196 142 Q1178 154, 1164 174 Q1182 158, 1196 142 Z" fill="#47828e" />
+          </g>
+
+          {/* RIGHT small distant palm tree */}
+          <g opacity="0.88">
+            <path d="M1378 188 Q1384 162, 1392 140" stroke="#467c8a" strokeWidth="4.2" strokeLinecap="round" />
+            <path d="M1392 140 Q1372 128, 1354 136 Q1373 136, 1392 140 Z" fill="#548f9c" />
+            <path d="M1392 140 Q1382 118, 1366 116 Q1379 126, 1392 140 Z" fill="#629fab" />
+            <path d="M1392 140 Q1408 118, 1424 124 Q1408 130, 1392 140 Z" fill="#4f8996" />
+            <path d="M1392 140 Q1416 136, 1430 148 Q1412 142, 1392 140 Z" fill="#447b87" />
+          </g>
+
+          {/* Warm sandy beach shoreline sweeping cleanly from mid-right edge */}
+          <path
+            d="M0 242 C240 232, 520 226, 760 226 C980 226, 1180 210, 1440 202 V300 H0 Z"
+            fill="#f4ead5"
+          />
+          <path
+            d="M920 234 C1090 224, 1260 216, 1440 210 V300 H920 Z"
+            fill="#eadbc1"
+            fillOpacity="0.65"
+          />
+
+          {/* Back sky-blue sea layer behind the lifebuoy so it sits nestled in the ocean */}
+          <path
+            d="M0 214 C280 200, 580 220, 880 212 C1120 206, 1310 218, 1440 210 V300 H0 Z"
+            fill="#9fd5f4"
+          />
+          <path
+            d="M0 236 C260 226, 560 244, 880 234 C1120 226, 1300 238, 1440 232 V300 H0 Z"
+            fill="#b7e2fa"
+            fillOpacity="0.55"
+          />
+        </svg>
+
+        {/* Foreground shallow ocean wave lapping gently IN FRONT of the bottom arc of the lifebuoy + crisp white transition into At a Glance */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1440 54"
+          viewBox="0 0 1440 120"
+          fill="none"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 -bottom-px z-20 h-[36px] sm:h-[46px] w-full"
+          className="pointer-events-none absolute inset-x-0 -bottom-px z-20 h-[78px] w-full sm:h-[92px]"
         >
+          {/* Soft front pale-blue wave overlapping the lower rim of the lifebuoy */}
           <path
-            d="M0 30 C320 6, 700 50, 1080 26 C1260 14, 1380 34, 1440 24 V54 H0 Z"
+            d="M0 44 C240 24, 520 56, 820 42 C1060 30, 1260 22, 1440 34 V120 H0 Z"
+            fill="#c3e8fc"
+            fillOpacity="0.93"
+          />
+          {/* Clean white bottom edge wave transitioning into At a Glance */}
+          <path
+            d="M0 92 C340 108, 720 76, 1100 94 C1280 102, 1380 86, 1440 90 V120 H0 Z"
             fill="#ffffff"
           />
         </svg>
