@@ -435,7 +435,7 @@ export default function ProjectsClient() {
 
                         {/* Stack Pills */}
                         <div className="mt-5 flex flex-wrap items-center gap-2">
-                          {project.stack.slice(0, 4).map((tech) => (
+                          {project.stack.map((tech) => (
                             <span
                               key={tech.name}
                               className={`rounded-full border px-3 py-1 text-[11.5px] font-semibold ${t.tag}`}

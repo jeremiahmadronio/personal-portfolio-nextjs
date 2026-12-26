@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { CERTIFICATIONS } from "@/lib/certifications";
 
 const JELLY_LINES = [
-  "4 verified milestones!",
+  `${CERTIFICATIONS.length} verified milestones!`,
   "Click any cert to zoom!",
   "Security, Cloud & Java.",
   "Always learning more!",
