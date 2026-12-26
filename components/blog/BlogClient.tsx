@@ -234,10 +234,18 @@ export default function BlogClient() {
 
               <div className="mt-8">
                 <Link
-                  href="/contact"
+                  href={
+                    process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+                      ? "/contact"
+                      : "/projects"
+                  }
                   className="group inline-flex items-center gap-2 rounded-full bg-[#062035] px-6 py-3 text-[13.5px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.16)] transition-colors hover:bg-[#0e476e]"
                 >
-                  <span>Talk to me</span>
+                  <span>
+                    {process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+                      ? "Talk to me"
+                      : "Explore projects"}
+                  </span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>

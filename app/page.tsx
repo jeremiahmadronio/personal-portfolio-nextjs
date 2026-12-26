@@ -6,6 +6,9 @@ import HighlightsCarousel from "@/components/home/HighlightsCarousel";
 import StatsSplitSection from "@/components/home/StatsSplitSection";
 import CleanContactCard from "@/components/home/CleanContactCard";
 
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
+
 export default function Home() {
   return (
     <main className="w-full">
@@ -15,7 +18,7 @@ export default function Home() {
       <TechWaveMarquee />
       <HighlightsCarousel />
       <StatsSplitSection />
-      <CleanContactCard />
+      {SHOW_CONTACT && <CleanContactCard />}
     </main>
   );
 }

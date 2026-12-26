@@ -155,10 +155,16 @@ export default function MyLatestWorkShowcase() {
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
         <Link
-          href="/contact"
+          href={
+            process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+              ? "/contact"
+              : "/services"
+          }
           className="inline-flex items-center rounded-full bg-[#e5ebf1] px-6 py-3 text-[13.5px] font-bold text-[#062035] transition-colors hover:bg-[#d6e2ed]"
         >
-          Start a project
+          {process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+            ? "Start a project"
+            : "View services"}
         </Link>
       </div>
     </section>

@@ -7,8 +7,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 
-const IS_FREELANCE_MODE =
-  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
 
 const ALL_NAV_ITEMS = [
   { id: "home", label: "Home", href: "/" },
@@ -20,9 +20,9 @@ const ALL_NAV_ITEMS = [
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
-const NAV_ITEMS = IS_FREELANCE_MODE
-  ? ALL_NAV_ITEMS.filter((item) => item.id !== "contact")
-  : ALL_NAV_ITEMS;
+const NAV_ITEMS = SHOW_CONTACT
+  ? ALL_NAV_ITEMS
+  : ALL_NAV_ITEMS.filter((item) => item.id !== "contact");
 
 type NavId = (typeof ALL_NAV_ITEMS)[number]["id"];
 

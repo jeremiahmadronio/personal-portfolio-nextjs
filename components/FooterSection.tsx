@@ -7,27 +7,79 @@ import { motion, useInView } from "framer-motion";
 import { ArrowUp, Mail } from "lucide-react";
 import FooterSharkCanvas from "@/components/FooterSharkCanvas";
 
-const ARCHITECTURE_LINKS = [
-  { label: "Backend & APIs", href: "/architecture#stack" },
-  { label: "App Security", href: "/architecture#blueprints" },
-  { label: "System Design", href: "/architecture#blueprints" },
-  { label: "Cloud & DevOps", href: "/architecture#stack" },
-];
+const IS_FREELANCE_MODE =
+  process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
 
-const PAGE_LINKS = [
-  { label: "Home", href: "/" },
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
+
+const SERVICES_LINKS = IS_FREELANCE_MODE
+  ? [
+      { label: "Custom Web Apps", href: "/services#services-list" },
+      { label: "Bug Fixes & APIs", href: "/services#services-list" },
+      { label: "Security & Data", href: "/services#services-list" },
+      { label: "SEO & Deployment", href: "/services#services-list" },
+    ]
+  : [
+      { label: "Backend & APIs", href: "/services#services-list" },
+      { label: "App Security", href: "/services#services-list" },
+      { label: "Database Design", href: "/services#services-list" },
+      { label: "Testing & Deploy", href: "/services#services-list" },
+    ];
+
+const EXPLORE_LINKS = [
   { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+  { label: "Certifications", href: "/about#certifications" },
+  { label: "Gallery", href: "/about#gallery" },
+  { label: "Architecture", href: "/architecture" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
 ];
 
-const CONNECT_LINKS = [
-  { label: "jeremiahmadronio2003@gmail.com", href: "mailto:jeremiahmadronio2003@gmail.com", external: false },
-  { label: "GitHub", href: "https://github.com/jeremiahmadronio", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jeremiah-madronio/", external: true },
-  { label: "Free consultation", href: "/contact", external: false },
-];
+const CONNECT_LINKS = SHOW_CONTACT
+  ? [
+      {
+        label: "jeremiahmadronio2003@gmail.com",
+        href: "mailto:jeremiahmadronio2003@gmail.com",
+        external: false,
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/jeremiahmadronio",
+        external: true,
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/jeremiah-madronio/",
+        external: true,
+      },
+      {
+        label: IS_FREELANCE_MODE ? "Start a project" : "Get in touch",
+        href: "/contact",
+        external: false,
+      },
+    ]
+  : [
+      {
+        label: "SerbisyoKo",
+        href: "/projects/serbisyoko",
+        external: false,
+      },
+      {
+        label: "Jonbrix POS",
+        href: "/projects/jonbrix",
+        external: false,
+      },
+      {
+        label: "eScholar",
+        href: "/projects/escholar",
+        external: false,
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/jeremiahmadronio",
+        external: true,
+      },
+    ];
 
 const FOOTER_BUBBLES = [
   { left: "18%", top: "64%", size: 9, dur: 5.4, delay: 0.2 },
@@ -88,7 +140,11 @@ export default function FooterSection() {
   const isInView = useInView(footerRef, { amount: 0.15 });
   const pathname = usePathname();
   const topWaveBg =
-    pathname === "/architecture" ? "bg-[#87c1e9]" : "bg-[#062035]";
+    pathname === "/architecture"
+      ? "bg-[#87c1e9]"
+      : pathname === "/services"
+        ? "bg-white"
+        : "bg-[#062035]";
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -130,13 +186,15 @@ export default function FooterSection() {
             </h3>
 
             <div className="mt-6 flex items-center gap-3">
-              <a
-                href="mailto:jeremiahmadronio2003@gmail.com"
-                aria-label="Email Jeremiah"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10456c] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#196399] hover:text-white"
-              >
-                <Mail className="h-[17px] w-[17px]" />
-              </a>
+              {SHOW_CONTACT && (
+                <a
+                  href="mailto:jeremiahmadronio2003@gmail.com"
+                  aria-label="Email Jeremiah"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10456c] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#196399] hover:text-white"
+                >
+                  <Mail className="h-[17px] w-[17px]" />
+                </a>
+              )}
               <a
                 href="https://github.com/jeremiahmadronio"
                 target="_blank"
@@ -146,87 +204,89 @@ export default function FooterSection() {
               >
                 <GithubIcon />
               </a>
-              <a
-                href="https://www.linkedin.com/in/jeremiah-madronio/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10456c] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#196399] hover:text-white"
-              >
-                <LinkedinIcon />
-              </a>
+              {SHOW_CONTACT && (
+                <a
+                  href="https://www.linkedin.com/in/jeremiah-madronio/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10456c] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#196399] hover:text-white"
+                >
+                  <LinkedinIcon />
+                </a>
+              )}
             </div>
           </div>
 
-          {/* Evenly distributed link columns + large ArrowUp button flush on the far right */}
-          <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-start justify-between gap-10 lg:gap-14">
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-10 lg:gap-12">
-              <div>
-                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                  Architecture
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                  {ARCHITECTURE_LINKS.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        className="transition-colors hover:text-white"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                  Pages
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                  {PAGE_LINKS.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        className="transition-colors hover:text-white"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
-                  Connect
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/60">
-                  {CONNECT_LINKS.map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noreferrer" : undefined}
-                        className="transition-colors hover:text-white"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* Cleanly aligned 3 equal link columns + Back-to-top button */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-9 items-start">
+            <div>
+              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                Explore
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/62">
+                {EXPLORE_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="transition-colors hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Large circular ArrowUp button flush on the right edge */}
+            <div>
+              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                Services
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/62">
+                {SERVICES_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="transition-colors hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[13.5px] font-bold tracking-[-0.01em] text-white">
+                {SHOW_CONTACT ? "Connect" : "Highlights"}
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/62">
+                {CONNECT_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noreferrer" : undefined}
+                      className="transition-colors hover:text-white break-words"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Large circular ArrowUp button aligned cleanly on the right edge */}
+          <div className="lg:col-span-1 flex lg:justify-end">
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
               title="Back to top"
-              className="group shrink-0 self-start sm:ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/[0.07] text-white transition-all duration-200 hover:-translate-y-1 hover:border-[#89c2e6]/70 hover:bg-white/[0.14] hover:text-[#89c2e6] active:scale-95 cursor-pointer"
+              className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.07] text-white transition-all duration-200 hover:-translate-y-1 hover:border-[#89c2e6]/70 hover:bg-white/[0.14] hover:text-[#89c2e6] active:scale-95 cursor-pointer"
             >
-              <ArrowUp className="h-6 w-6 transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <ArrowUp className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>

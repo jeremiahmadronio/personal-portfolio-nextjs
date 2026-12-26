@@ -13,6 +13,9 @@ import {
 const IS_FREELANCE_MODE =
   process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
 
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
+
 interface ServiceFeature {
   title: string;
   desc: string;
@@ -1191,22 +1194,24 @@ export default function ServicesClient() {
             <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
               <div className="max-w-xl">
                 <h3 className="text-[1.65rem] sm:text-[2.05rem] font-extrabold leading-tight tracking-[-0.025em]">
-                  {IS_FREELANCE_MODE
-                    ? "Want to see what I've shipped?"
-                    : "Interested in working together?"}
+                  {SHOW_CONTACT
+                    ? "Interested in working together?"
+                    : "Want to see what I've shipped?"}
                 </h3>
                 <p className="mt-2.5 max-w-lg text-[14.5px] sm:text-[15px] leading-[1.62] text-white/78">
-                  {IS_FREELANCE_MODE
-                    ? "Browse live case studies showing full features, database design, and real workflows."
-                    : "Browse my shipped systems or send a quick message about your team and open role."}
+                  {SHOW_CONTACT
+                    ? IS_FREELANCE_MODE
+                      ? "Tell me about your project and timeline, or browse my shipped work first."
+                      : "Browse my shipped systems or send a quick message about your team and open role."
+                    : "Browse live case studies showing full features, database design, and real workflows."}
                 </p>
               </div>
 
               <Link
-                href={IS_FREELANCE_MODE ? "/projects" : "/contact"}
+                href={SHOW_CONTACT ? "/contact" : "/projects"}
                 className="group shrink-0 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#062035] shadow-[0_8px_20px_rgba(6,32,53,0.22)] transition-colors hover:bg-[#dceefb]"
               >
-                <span>{IS_FREELANCE_MODE ? "View projects" : "Get in touch"}</span>
+                <span>{SHOW_CONTACT ? "Get in touch" : "View projects"}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>

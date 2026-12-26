@@ -6,6 +6,9 @@ import { CERTIFICATIONS } from "@/lib/certifications";
 const IS_FREELANCE_MODE =
   process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
 
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
+
 export default function StatsSplitSection() {
   const workStats = [
     {
@@ -107,11 +110,15 @@ export default function StatsSplitSection() {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/contact"
+                href={SHOW_CONTACT ? "/contact" : "/services"}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#062035] px-6 py-3 text-[13.5px] font-bold text-white transition-colors hover:bg-[#0e476e]"
               >
                 <span>
-                  {IS_FREELANCE_MODE ? "Start a project" : "Get in touch"}
+                  {SHOW_CONTACT
+                    ? IS_FREELANCE_MODE
+                      ? "Start a project"
+                      : "Get in touch"
+                    : "View services"}
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>

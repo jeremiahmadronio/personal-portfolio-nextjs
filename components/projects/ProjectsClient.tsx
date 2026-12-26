@@ -114,10 +114,18 @@ export default function ProjectsClient() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/contact"
+                  href={
+                    process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+                      ? "/contact"
+                      : "/services"
+                  }
                   className="group inline-flex items-center gap-2.5 rounded-full bg-[#062035] px-6 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_rgba(6,32,53,0.2)] transition-colors hover:bg-[#0e476e]"
                 >
-                  <span>Talk to me</span>
+                  <span>
+                    {process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false"
+                      ? "Talk to me"
+                      : "View services"}
+                  </span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <a

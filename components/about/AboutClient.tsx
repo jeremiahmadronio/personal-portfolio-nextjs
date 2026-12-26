@@ -15,6 +15,9 @@ import AboutJellyfishAccent from "./AboutJellyfishAccent";
 const IS_FREELANCE_MODE =
   process.env.NEXT_PUBLIC_PORTFOLIO_MODE?.toLowerCase() === "freelance";
 
+const SHOW_CONTACT =
+  process.env.NEXT_PUBLIC_SHOW_CONTACT?.toLowerCase() !== "false";
+
 const CERT_NOTES: Record<string, string> = {
   "Ethical Hacking Essentials (E|HE)": "AppSec & pen-testing basics!",
   "eGovPH Hackathon 2026": "Team Fakebitz — Top 30!",
@@ -37,7 +40,7 @@ const PROFILE = {
     ? "Full-Stack Developer (Web Apps, APIs & Automation)"
     : "Full-Stack Software Engineer (Backend & App Security)",
   education: "BS Information Technology, STI College Novaliches",
-  email: "jeremiahmadronio2003@gmail.com",
+  email: SHOW_CONTACT ? "jeremiahmadronio2003@gmail.com" : "",
   stack: IS_FREELANCE_MODE
     ? [
         "Java",
@@ -277,10 +280,10 @@ export default function AboutClient() {
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href={SHOW_CONTACT ? "/contact" : "/services"}
                   className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#062035] shadow-[0_6px_18px_rgba(6,32,53,0.06)] transition-colors hover:bg-[#f0f7fc]"
                 >
-                  <span>Contact me</span>
+                  <span>{SHOW_CONTACT ? "Contact me" : "View services"}</span>
                 </Link>
               </div>
             </div>
@@ -615,38 +618,65 @@ export default function AboutClient() {
               </div>
             </div>
 
-            {/* Block 3: Ocean Blue — Email & Direct Contact */}
-            <div className="flex flex-col justify-between gap-5 rounded-[2rem] bg-[#0e476e] p-7 sm:flex-row sm:items-end sm:p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(14,71,110,0.25)] lg:col-span-8">
-              <div className="min-w-0">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#b7dff7]">
-                  Get in touch
-                </p>
-                <p className="mt-2 break-all text-[1.08rem] sm:break-normal sm:whitespace-nowrap sm:text-[1.18rem] font-extrabold leading-[1.25] tracking-[-0.02em] text-white">
-                  {PROFILE.email}
-                </p>
+            {/* Block 3: Ocean Blue — Email & Direct Contact (or Credentials when contact hidden) */}
+            {SHOW_CONTACT ? (
+              <div className="flex flex-col justify-between gap-5 rounded-[2rem] bg-[#0e476e] p-7 sm:flex-row sm:items-end sm:p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(14,71,110,0.25)] lg:col-span-8">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#b7dff7]">
+                    Get in touch
+                  </p>
+                  <p className="mt-2 break-all text-[1.08rem] sm:break-normal sm:whitespace-nowrap sm:text-[1.18rem] font-extrabold leading-[1.25] tracking-[-0.02em] text-white">
+                    {PROFILE.email}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <motion.button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    whileHover={{ y: -1, scale: 1.03 }}
+                    whileTap={{ scale: 0.94 }}
+                    aria-label={copiedEmail ? "Email copied" : "Copy email address"}
+                    className="rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-[#062035] transition-colors hover:bg-[#e5ebf1] cursor-pointer"
+                  >
+                    {copiedEmail ? "Copied!" : "Copy email"}
+                  </motion.button>
+                  <Link
+                    href="/contact"
+                    className="rounded-full border border-white/25 px-5 py-2.5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/12"
+                  >
+                    Message
+                  </Link>
+                  <span aria-live="polite" className="sr-only">
+                    {copiedEmail ? "Email address copied to clipboard" : ""}
+                  </span>
+                </div>
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <motion.button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  whileHover={{ y: -1, scale: 1.03 }}
-                  whileTap={{ scale: 0.94 }}
-                  aria-label={copiedEmail ? "Email copied" : "Copy email address"}
-                  className="rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-[#062035] transition-colors hover:bg-[#e5ebf1] cursor-pointer"
-                >
-                  {copiedEmail ? "Copied!" : "Copy email"}
-                </motion.button>
-                <Link
-                  href="/contact"
-                  className="rounded-full border border-white/25 px-5 py-2.5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/12"
-                >
-                  Message
-                </Link>
-                <span aria-live="polite" className="sr-only">
-                  {copiedEmail ? "Email address copied to clipboard" : ""}
-                </span>
+            ) : (
+              <div className="flex flex-col justify-between gap-5 rounded-[2rem] bg-[#0e476e] p-7 sm:flex-row sm:items-end sm:p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(14,71,110,0.25)] lg:col-span-8">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#b7dff7]">
+                    Credentials
+                  </p>
+                  <p className="mt-2 text-[1.25rem] sm:text-[1.4rem] font-extrabold leading-[1.2] tracking-[-0.02em] text-white">
+                    {CERTIFICATIONS.length} certifications &amp; hackathon recognitions
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <a
+                    href="#certifications"
+                    className="rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-[#062035] transition-colors hover:bg-[#e5ebf1]"
+                  >
+                    View certs
+                  </a>
+                  <a
+                    href="#gallery"
+                    className="rounded-full border border-white/25 px-5 py-2.5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/12"
+                  >
+                    Gallery
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Block 4: Ice Blue — Projects / Problems Solved */}
             <div className="flex flex-col justify-between rounded-[2rem] bg-[#e5ebf1] p-7 sm:p-8 text-[#062035] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(6,32,53,0.1)] lg:col-span-4">
